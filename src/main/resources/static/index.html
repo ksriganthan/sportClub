@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sport Club Übersicht</title>
+<style>
+  :root {
+    --bg: #f5f6f8; --card: #ffffff; --text: #1c2330; --muted: #6b7686;
+    --border: #e1e5eb; --accent: #2f6fed; --accent-soft: #e8f0ff;
+    --good: #1f9d63; --warn: #d98a00; --bad: #d64545;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #12161d; --card: #1b212b; --text: #e6e9ef; --muted: #8b95a6;
+      --border: #2a3240; --accent: #6b9bff; --accent-soft: #223152;
+      --good: #3ec78a; --warn: #f0b033; --bad: #f06d6d;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text);
+    font: 15px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  header { padding: 24px 16px 8px; max-width: 1100px; margin: 0 auto;
+    display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+  h1 { margin: 0; font-size: 22px; }
+  header small { color: var(--muted); }
+  main { max-width: 1100px; margin: 0 auto; padding: 0 16px 48px; }
+  button { font: inherit; color: var(--text); background: var(--card); border: 1px solid var(--border);
+    border-radius: 8px; padding: 6px 12px; cursor: pointer; }
+  button:hover { border-color: var(--accent); }
+
+  .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 12px; margin: 16px 0 24px; }
+  .stat { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px;
+    text-align: left; cursor: pointer; }
+  .stat.active { border-color: var(--accent); background: var(--accent-soft); }
+  .stat .n { font-size: 30px; font-weight: 700; line-height: 1.1; }
+  .stat .l { color: var(--muted); font-size: 13px; }
+
+  .toolbar { display: flex; gap: 12px; align-items: center; margin-bottom: 14px; flex-wrap: wrap; }
+  .toolbar h2 { margin: 0; font-size: 18px; flex: 1; }
+  input[type=search] { font: inherit; color: var(--text); background: var(--card); border: 1px solid var(--border);
+    border-radius: 8px; padding: 6px 10px; min-width: 200px; }
+
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 14px; }
+  .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 16px; }
+  .card h3 { margin: 0 0 2px; font-size: 17px; }
+  .id { color: var(--muted); font-size: 12px; }
+  dl { margin: 12px 0 0; display: grid; grid-template-columns: auto 1fr; gap: 6px 12px; }
+  dt { color: var(--muted); font-size: 13px; }
+  dd { margin: 0; }
+  .chip { display: inline-block; background: var(--accent-soft); color: var(--accent);
+    border-radius: 999px; padding: 1px 10px; font-size: 13px; margin: 0 4px 4px 0; }
+  .none { color: var(--muted); }
+
+  .skill { margin-top: 8px; }
+  .skill .row { display: flex; justify-content: space-between; font-size: 13px; }
+  .bar { height: 6px; background: var(--border); border-radius: 3px; overflow: hidden; margin-top: 2px; }
+  .bar > i { display: block; height: 100%; background: var(--accent); }
+  .bar > i.hi { background: var(--good); }
+  .bar > i.lo { background: var(--bad); }
+
+  .state { text-align: center; color: var(--muted); padding: 40px 0; }
+  .error { color: var(--bad); }
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <h1>Sport Club Übersicht</h1>
+    <small id="updated"></small>
+  </div>
+  <button id="reload">Neu laden</button>
+</header>
+<main>
+  <section class="stats" id="stats"></section>
+  <section>
+    <div class="toolbar">
+      <h2 id="title"></h2>
+      <input type="search" id="filter" placeholder="Filtern …">
+    </div>
+    <div class="grid" id="list"></div>
+  </section>
+</main>
+
+<script>
+const ENDPOINTS = {
+  teams: '/teams', players: '/players', coaches: '/coaches',
+  stadiums: '/stadiums', skills: '/skills', pets: '/pets'
+};
+const STATS = { players: '/stats/players', teams: '/stats/teams', skills: '/stats/skills' };
+const LABELS = {
+  teams: 'Teams', players: 'Spieler', coaches: 'Trainer',
+  stadiums: 'Stadien', skills: 'Skills', pets: 'Pets', ranking: 'Rangliste'
+};
+
+let data = {};
+let stats = { players: [], teams: [], skills: [] };
+let current = 'teams';
+
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c =>
+  ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+// Jackson liefert bei wiederholten Objekten nur die ID (JsonIdentityInfo)
+const idOf = x => (x !== null && typeof x === 'object') ? (x.teamID ?? x.coachID ?? x.playerID ?? x.stadiumID) : x;
+const byId = (list, key) => new Map(list.map(e => [e[key], e]));
+const chips = items => items.length
+  ? items.map(i => `<span class="chip">${esc(i)}</span>`).join('')
+  : '<span class="none">–</span>';
+const fmtMoney = v => v == null ? '–' : Number(v).toLocaleString('de-CH', { maximumFractionDigits: 2 }) + ' Mio.';
+
+async function fetchAll(endpoints) {
+  const entries = await Promise.all(Object.entries(endpoints).map(async ([k, url]) => {
+    try {
+      const r = await fetch(url);
+      if (!r.ok) throw new Error(r.status);
+      return [k, await r.json()];
+    } catch (e) {
+      return [k, []];
+    }
+  }));
+  return Object.fromEntries(entries);
+}
+
+async function load() {
+  [data, stats] = await Promise.all([fetchAll(ENDPOINTS), fetchAll(STATS)]);
+  document.getElementById('updated').textContent =
+    'Stand: ' + new Date().toLocaleTimeString('de-CH');
+  renderStats();
+  renderList();
+}
+
+function renderStats() {
+  const tile = (k, n) => `
+    <button class="stat ${k === current ? 'active' : ''}" data-k="${k}">
+      <div class="n">${n}</div>
+      <div class="l">${LABELS[k]}</div>
+    </button>`;
+  const html = Object.keys(ENDPOINTS).map(k => tile(k, data[k].length)).join('')
+    + tile('ranking', '🏆');
+  const el = document.getElementById('stats');
+  el.innerHTML = html;
+  el.querySelectorAll('.stat').forEach(b => b.onclick = () => {
+    current = b.dataset.k;
+    document.getElementById('filter').value = '';
+    renderStats();
+    renderList();
+  });
+}
+
+function cardTeam(t) {
+  const coaches = byId(data.coaches, 'coachID');
+  const stadium = data.stadiums.find(s => s.stadiumID === idOf(t.stadium));
+  return `<h3>${esc(t.name)}</h3><div class="id">Team #${t.teamID}</div>
+    <dl>
+      <dt>Wert</dt><dd>${fmtMoney(t.netWorth)}</dd>
+      <dt>Stadion</dt><dd>${stadium ? esc(stadium.name) + ' (' + esc(stadium.ort) + ')' : '<span class="none">–</span>'}</dd>
+      <dt>Trainer</dt><dd>${chips((t.coaches || []).map(c => coaches.get(idOf(c))?.name ?? '#' + idOf(c)))}</dd>
+      <dt>Spieler</dt><dd>${chips((t.players || []).map(p => p.name))}</dd>
+    </dl>`;
+}
+
+function cardPlayer(p) {
+  // Team/Coach sind am Player per @JsonBackReference nicht im JSON, daher über Gegenseite auflösen
+  const team = data.teams.find(t => (t.players || []).some(x => x.playerID === p.playerID));
+  const coach = data.coaches.find(c => (c.players || []).some(x => x.playerID === p.playerID));
+  const skills = byId(data.skills, 'skillID');
+  const skillRows = (p.skills || []).map(ps => {
+    const name = skills.get(ps.key.skillID)?.skill ?? '#' + ps.key.skillID;
+    const lvl = ps.skillLevel ?? 0;
+    const cls = lvl >= 80 ? 'hi' : lvl < 40 ? 'lo' : '';
+    return `<div class="skill"><div class="row"><span>${esc(name)}</span><b>${lvl}</b></div>
+      <div class="bar"><i class="${cls}" style="width:${Math.min(lvl, 100)}%"></i></div></div>`;
+  }).join('') || '<span class="none">keine Skills</span>';
+  return `<h3>${esc(p.name)}</h3><div class="id">Spieler #${p.playerID}</div>
+    <dl>
+      <dt>Team</dt><dd>${team ? esc(team.name) : '<span class="none">–</span>'}</dd>
+      <dt>Trainer</dt><dd>${coach ? esc(coach.name) : '<span class="none">–</span>'}</dd>
+    </dl>${skillRows}`;
+}
+
+function cardCoach(c) {
+  const teams = byId(data.teams, 'teamID');
+  return `<h3>${esc(c.name)}</h3><div class="id">Trainer #${c.coachID}</div>
+    <dl>
+      <dt>Teams</dt><dd>${chips((c.teams || []).map(t => teams.get(idOf(t))?.name ?? '#' + idOf(t)))}</dd>
+      <dt>Spieler</dt><dd>${chips((c.players || []).map(p => p.name))}</dd>
+    </dl>`;
+}
+
+function cardStadium(s) {
+  const team = data.teams.find(t => idOf(t.stadium) === s.stadiumID);
+  return `<h3>${esc(s.name)}</h3><div class="id">Stadion #${s.stadiumID}</div>
+    <dl>
+      <dt>Ort</dt><dd>${esc(s.ort)}</dd>
+      <dt>Team</dt><dd>${team ? esc(team.name) : '<span class="none">–</span>'}</dd>
+    </dl>`;
+}
+
+function cardSkill(s) {
+  const st = stats.skills.find(x => x.skillID === s.skillID);
+  return `<h3>${esc(s.skill)}</h3><div class="id">Skill #${s.skillID}</div>
+    <dl>
+      <dt>Spieler</dt><dd>${st?.playerCount ?? 0}</dd>
+      <dt>Ø Level</dt><dd>${st?.playerCount ? st.averageLevel : '–'}</dd>
+      <dt>Bestwert</dt><dd>${st?.bestPlayer ? st.bestLevel + ' (' + esc(st.bestPlayer) + ')' : '–'}</dd>
+    </dl>`;
+}
+
+function cardPet(p) {
+  return `<h3>${esc(p.name)}</h3><div class="id">Pet #${p.id}</div>
+    <dl><dt>Alter</dt><dd>${esc(p.age)}</dd></dl>`;
+}
+
+const RENDER = { teams: cardTeam, players: cardPlayer, coaches: cardCoach,
+  stadiums: cardStadium, skills: cardSkill, pets: cardPet };
+
+function bar(label, value) {
+  const cls = value >= 80 ? 'hi' : value < 40 ? 'lo' : '';
+  return `<div class="skill"><div class="row"><span>${label}</span><b>${value}</b></div>
+    <div class="bar"><i class="${cls}" style="width:${Math.min(value, 100)}%"></i></div></div>`;
+}
+
+function renderRanking() {
+  document.getElementById('title').textContent = LABELS.ranking;
+  const maxTotal = Math.max(1, ...stats.players.map(p => p.totalSkill));
+  const players = stats.players.map((p, i) => {
+    const pct = Math.round(p.totalSkill / maxTotal * 100);
+    return `<div class="skill"><div class="row"><span>${i + 1}. ${esc(p.name)} <span class="none">${esc(p.team ?? '')}</span></span>
+      <b>${p.totalSkill}</b></div><div class="bar"><i style="width:${pct}%"></i></div></div>`;
+  }).join('');
+  const teams = stats.teams.map(t => `<div class="skill"><div class="row"><b>${esc(t.name)}</b>
+    <span>${fmtMoney(t.netWorth)}</span></div>
+    <div class="row"><span class="none">${t.playerCount} Spieler · Bester: ${esc(t.bestPlayer ?? '–')}</span>
+    <span>Ø ${t.averageSkill}</span></div></div>`).join('');
+  const skills = stats.skills.map(s => bar(
+    `${esc(s.skill)} <span class="none">${s.bestPlayer ? 'Best: ' + esc(s.bestPlayer) : ''}</span>`,
+    s.averageLevel)).join('');
+  const section = (h, body) => `<article class="card"><h3>${h}</h3>${body || '<span class="none">–</span>'}</article>`;
+  const ai = section('KI-Kommentar', `<button id="ai-btn">Kommentar erzeugen</button>
+    <p id="ai-out" class="none"></p>`);
+  document.getElementById('list').innerHTML =
+    section('Top Spieler (Gesamt-Skill)', players) + section('Teams', teams) + section('Ø Level pro Skill', skills) + ai;
+  document.getElementById('ai-btn').onclick = loadSummary;
+}
+
+async function loadSummary() {
+  const btn = document.getElementById('ai-btn');
+  const out = document.getElementById('ai-out');
+  btn.disabled = true;
+  out.className = 'none';
+  out.textContent = 'Wird erzeugt …';
+  try {
+    const r = await fetch('/stats/summary');
+    const j = await r.json();
+    out.className = r.ok ? '' : 'error';
+    out.textContent = r.ok ? j.summary : j.error;
+  } catch (e) {
+    out.className = 'error';
+    out.textContent = 'Anfrage fehlgeschlagen';
+  } finally {
+    btn.disabled = false;
+  }
+}
+
+function renderList() {
+  if (current === 'ranking') return renderRanking();
+  const q = document.getElementById('filter').value.trim().toLowerCase();
+  document.getElementById('title').textContent = LABELS[current];
+  const items = data[current].filter(e => !q || JSON.stringify(e).toLowerCase().includes(q));
+  const el = document.getElementById('list');
+  el.innerHTML = items.length
+    ? items.map(e => `<article class="card">${RENDER[current](e)}</article>`).join('')
+    : `<div class="state" style="grid-column:1/-1">Keine Einträge</div>`;
+}
+
+document.getElementById('filter').oninput = renderList;
+document.getElementById('reload').onclick = load;
+load();
+</script>
+</body>
+</html>
