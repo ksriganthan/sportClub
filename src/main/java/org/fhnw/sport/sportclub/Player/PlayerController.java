@@ -1,8 +1,5 @@
 package org.fhnw.sport.sportclub.Player;
 
-import org.fhnw.sport.sportclub.Coach.Coach;
-import org.fhnw.sport.sportclub.Coach.CoachNotFoundException;
-import org.fhnw.sport.sportclub.Coach.CoachRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
@@ -15,8 +12,11 @@ public class PlayerController {
     @Autowired
     private PlayerRepository repository;
 
-    public PlayerController(PlayerRepository repository) {
+    private final TransferService transferService;
+
+    public PlayerController(PlayerRepository repository, TransferService transferService) {
         this.repository = repository;
+        this.transferService = transferService;
     }
 
     @GetMapping()
@@ -30,5 +30,9 @@ public class PlayerController {
                 () -> new PlayerNotFoundException(id)
         );
     }
-}
 
+    @PostMapping("/{id}/transfer")
+    public Player transfer(@PathVariable Integer id, @RequestBody TransferRequest request) {
+        return transferService.transfer(id, request);
+    }
+}
