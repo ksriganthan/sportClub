@@ -18,6 +18,7 @@ public class TransferService {
         this.teamRepository = teamRepository;
     }
 
+    // Wechselt den Spieler ins Zielteam; die Abloesesumme wird vom Zielteam an das abgebende Team gebucht.
     public Player transfer(Integer playerId, TransferRequest request) {
         if (request == null || request.targetTeamId() == null) {
             throw new InvalidTransferException("Zielteam fehlt");
