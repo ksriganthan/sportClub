@@ -86,6 +86,28 @@ class TransferServiceTest {
     }
 
     @Test
+    void fehlenderRequestOderFehlendesZielteamWirdAbgelehnt() {
+        assertThrows(InvalidTransferException.class,
+                () -> service.transfer(messi.getPlayerID(), null));
+        assertThrows(InvalidTransferException.class,
+                () -> service.transfer(messi.getPlayerID(), new TransferRequest(null, 10.0)));
+        assertEquals(500.0, madrid.getNetWorth());
+        assertEquals(1000.0, barcelona.getNetWorth());
+        assertEquals(barcelona, messi.getCurrentTeam());
+    }
+
+    @Test
+    void spielerOhneAktuellesTeamBelastetNurDasZielteam() {
+        messi.setCurrentTeam(null);
+
+        Player result = service.transfer(messi.getPlayerID(), new TransferRequest(madrid.getTeamID(), 200.0));
+
+        assertEquals(madrid, result.getCurrentTeam());
+        assertEquals(300.0, madrid.getNetWorth());
+        assertEquals(1000.0, barcelona.getNetWorth());
+    }
+
+    @Test
     void unbekannterSpielerOderUnbekanntesTeam() {
         assertThrows(PlayerNotFoundException.class,
                 () -> service.transfer(-1, new TransferRequest(madrid.getTeamID(), 1.0)));
