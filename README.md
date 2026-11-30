@@ -109,6 +109,12 @@ GET    /stadiums/{id}      - Einzelnes Stadion abrufen
 PUT    /stadiums/{id}      - Stadion aktualisieren
 ```
 
+### Spieler-Transfer
+
+```
+POST   /players/{id}/transfer  - Body: {"targetTeamId": 2, "fee": 200.0}
+```
+
 ### Weitere Endpoints
 
 Das Projekt enthält Controller für:
