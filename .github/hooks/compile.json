@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "hooks": {
+    "postToolUse": [
+      {
+        "type": "command",
+        "bash": "date >> hook-log.txt; ./mvnw -q compile",
+        "powershell": ".\\mvnw.cmd -q compile",
+        "timeoutSec": 120
+      }
+    ]
+  }
+}
