@@ -5,6 +5,7 @@ import com.anthropic.client.okhttp.AnthropicOkHttpClient;
 import com.anthropic.models.messages.Message;
 import com.anthropic.models.messages.MessageCreateParams;
 import com.anthropic.models.messages.OutputConfig;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 
 import java.util.stream.Collectors;
@@ -13,10 +14,16 @@ import java.util.stream.Collectors;
 public class SummaryService {
 
     private final StatsService statsService;
+    private final String model;
+    private final long maxTokens;
     private AnthropicClient client;
 
-    public SummaryService(StatsService statsService) {
+    public SummaryService(StatsService statsService,
+                          @Value("${sportclub.summary.model}") String model,
+                          @Value("${sportclub.summary.max-tokens}") long maxTokens) {
         this.statsService = statsService;
+        this.model = model;
+        this.maxTokens = maxTokens;
     }
 
     // Client wird erst bei der ersten Anfrage gebaut, damit die App auch ohne Zugangsdaten startet
@@ -33,8 +40,8 @@ public class SummaryService {
                 + "\nSkills: " + statsService.skillStats();
 
         MessageCreateParams params = MessageCreateParams.builder()
-                .model("claude-opus-5-5")
-                .maxTokens(16000L)
+                .model(model)
+                .maxTokens(maxTokens)
                 .outputConfig(OutputConfig.builder().effort(OutputConfig.Effort.LOW).build())
                 .system("Du bist Sportanalyst eines Vereins. Antworte auf Deutsch, in hoechstens vier Saetzen, "
                         + "ohne Aufzaehlungen. Stuetze dich nur auf die gelieferten Daten.")
