@@ -21,6 +21,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.stereotype.Component;
 
+import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
@@ -64,8 +65,8 @@ public class LoadDatabase implements CommandLineRunner {
         c2.getPlayers().add(p2);
 
 
-        Team t1 = new Team("FC Barcelona", 1000.0);
-        Team t2 = new Team("Real Madrid", 500.0);
+        Team t1 = new Team("FC Barcelona", new BigDecimal("1000.00"));
+        Team t2 = new Team("Real Madrid", new BigDecimal("500.00"));
 
         // Team <--> Player
         p1.setCurrentTeam(t1);

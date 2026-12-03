@@ -1,5 +1,7 @@
 package org.fhnw.sport.sportclub.Stats;
 
-public record TeamStats(Integer teamID, String name, int playerCount, double averageSkill, Double netWorth,
+import java.math.BigDecimal;
+
+public record TeamStats(Integer teamID, String name, int playerCount, double averageSkill, BigDecimal netWorth,
                         String bestPlayer) {
 }

@@ -9,6 +9,7 @@ import org.fhnw.sport.sportclub.Coach.Coach;
 import org.fhnw.sport.sportclub.Player.Player;
 import org.fhnw.sport.sportclub.Stadium.Stadium;
 
+import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
@@ -22,8 +23,8 @@ public class Team {
     private Integer teamID;
     @Column(name = "Name")
     private String name;
-    @Column(name = "Worth")
-    private Double netWorth;
+    @Column(name = "Worth", precision = 19, scale = 2)
+    private BigDecimal netWorth;
     @OneToMany(mappedBy = "currentTeam")
     @JsonManagedReference
     private List<Player> players = new ArrayList<>();
@@ -37,7 +38,7 @@ public class Team {
     @JoinColumn(name = "Stadion")
     private Stadium stadium;
 
-    public Team(String name, Double netWorth) {
+    public Team(String name, BigDecimal netWorth) {
         this.name = name;
         this.netWorth = netWorth;
     }
@@ -62,11 +63,11 @@ public class Team {
         this.name = name;
     }
 
-    public Double getNetWorth() {
+    public BigDecimal getNetWorth() {
         return netWorth;
     }
 
-    public void setNetWorth(Double netWorth) {
+    public void setNetWorth(BigDecimal netWorth) {
         this.netWorth = netWorth;
     }
 

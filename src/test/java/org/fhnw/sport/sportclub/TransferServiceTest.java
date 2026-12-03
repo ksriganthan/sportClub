@@ -19,6 +19,8 @@ import org.springframework.http.MediaType;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.math.BigDecimal;
+
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
@@ -52,37 +54,57 @@ class TransferServiceTest {
 
     @Test
     void transferBucht_summeUmUndWechseltTeam() {
-        Player result = service.transfer(messi.getPlayerID(), new TransferRequest(madrid.getTeamID(), 200.0));
+        Player result = service.transfer(messi.getPlayerID(), new TransferRequest(madrid.getTeamID(), new BigDecimal("200")));
 
         assertEquals(madrid, result.getCurrentTeam());
-        assertEquals(300.0, madrid.getNetWorth());
-        assertEquals(1200.0, barcelona.getNetWorth());
+        assertEquals(new BigDecimal("296.00"), madrid.getNetWorth());
+        assertEquals(new BigDecimal("1200.00"), barcelona.getNetWorth());
     }
 
     @Test
     void zuWenigNetWorthWirdAbgelehnt() {
         assertThrows(TransferRejectedException.class,
-                () -> service.transfer(messi.getPlayerID(), new TransferRequest(madrid.getTeamID(), 600.0)));
-        assertEquals(500.0, madrid.getNetWorth());
-        assertEquals(1000.0, barcelona.getNetWorth());
+                () -> service.transfer(messi.getPlayerID(), new TransferRequest(madrid.getTeamID(), new BigDecimal("600"))));
+        assertEquals(new BigDecimal("500.00"), madrid.getNetWorth());
+        assertEquals(new BigDecimal("1000.00"), barcelona.getNetWorth());
         assertEquals(barcelona, messi.getCurrentTeam());
     }
 
     @Test
     void transferInEigenesTeamWirdAbgelehnt() {
         assertThrows(TransferRejectedException.class,
-                () -> service.transfer(messi.getPlayerID(), new TransferRequest(barcelona.getTeamID(), 10.0)));
-        assertEquals(1000.0, barcelona.getNetWorth());
+                () -> service.transfer(messi.getPlayerID(), new TransferRequest(barcelona.getTeamID(), new BigDecimal("10"))));
+        assertEquals(new BigDecimal("1000.00"), barcelona.getNetWorth());
     }
 
     @Test
     void negativeOderFehlendeSummeWirdAbgelehnt() {
         assertThrows(InvalidTransferException.class,
-                () -> service.transfer(messi.getPlayerID(), new TransferRequest(madrid.getTeamID(), -1.0)));
+                () -> service.transfer(messi.getPlayerID(), new TransferRequest(madrid.getTeamID(), new BigDecimal("-1"))));
         assertThrows(InvalidTransferException.class,
                 () -> service.transfer(messi.getPlayerID(), new TransferRequest(madrid.getTeamID(), null)));
-        assertEquals(500.0, madrid.getNetWorth());
+        assertEquals(new BigDecimal("500.00"), madrid.getNetWorth());
         assertEquals(barcelona, messi.getCurrentTeam());
+    }
+
+    @Test
+    void gebuehrWirdAufZweiNachkommastellenGerundet() {
+        Player result = service.transfer(messi.getPlayerID(),
+                new TransferRequest(madrid.getTeamID(), new BigDecimal("123.456")));
+
+        assertEquals(madrid, result.getCurrentTeam());
+        assertEquals(new BigDecimal("374.07"), madrid.getNetWorth());
+        assertEquals(new BigDecimal("1123.46"), barcelona.getNetWorth());
+    }
+
+    @Test
+    void nullFrankenAblösesummeWirdAkzeptiert() {
+        Player result = service.transfer(messi.getPlayerID(),
+                new TransferRequest(madrid.getTeamID(), BigDecimal.ZERO));
+
+        assertEquals(madrid, result.getCurrentTeam());
+        assertEquals(new BigDecimal("500.00"), madrid.getNetWorth());
+        assertEquals(new BigDecimal("1000.00"), barcelona.getNetWorth());
     }
 
     @Test
@@ -90,9 +112,9 @@ class TransferServiceTest {
         assertThrows(InvalidTransferException.class,
                 () -> service.transfer(messi.getPlayerID(), null));
         assertThrows(InvalidTransferException.class,
-                () -> service.transfer(messi.getPlayerID(), new TransferRequest(null, 10.0)));
-        assertEquals(500.0, madrid.getNetWorth());
-        assertEquals(1000.0, barcelona.getNetWorth());
+                () -> service.transfer(messi.getPlayerID(), new TransferRequest(null, new BigDecimal("10"))));
+        assertEquals(new BigDecimal("500.00"), madrid.getNetWorth());
+        assertEquals(new BigDecimal("1000.00"), barcelona.getNetWorth());
         assertEquals(barcelona, messi.getCurrentTeam());
     }
 
@@ -100,19 +122,19 @@ class TransferServiceTest {
     void spielerOhneAktuellesTeamBelastetNurDasZielteam() {
         messi.setCurrentTeam(null);
 
-        Player result = service.transfer(messi.getPlayerID(), new TransferRequest(madrid.getTeamID(), 200.0));
+        Player result = service.transfer(messi.getPlayerID(), new TransferRequest(madrid.getTeamID(), new BigDecimal("200")));
 
         assertEquals(madrid, result.getCurrentTeam());
-        assertEquals(300.0, madrid.getNetWorth());
-        assertEquals(1000.0, barcelona.getNetWorth());
+        assertEquals(new BigDecimal("296.00"), madrid.getNetWorth());
+        assertEquals(new BigDecimal("1000.00"), barcelona.getNetWorth());
     }
 
     @Test
     void unbekannterSpielerOderUnbekanntesTeam() {
         assertThrows(PlayerNotFoundException.class,
-                () -> service.transfer(-1, new TransferRequest(madrid.getTeamID(), 1.0)));
+                () -> service.transfer(-1, new TransferRequest(madrid.getTeamID(), new BigDecimal("1"))));
         assertThrows(TeamNotFoundException.class,
-                () -> service.transfer(messi.getPlayerID(), new TransferRequest(-1, 1.0)));
+                () -> service.transfer(messi.getPlayerID(), new TransferRequest(-1, new BigDecimal("1"))));
     }
 
     @Test

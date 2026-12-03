@@ -1,4 +1,6 @@
 package org.fhnw.sport.sportclub.Player;
 
-public record TransferRequest(Integer targetTeamId, Double fee) {
+import java.math.BigDecimal;
+
+public record TransferRequest(Integer targetTeamId, BigDecimal fee) {
 }
