@@ -2,6 +2,6 @@ package org.fhnw.sport.sportclub.Agent;
 
 import java.util.List;
 
-/** Antwort des Agenten plus die Namen der Tools, die er dafuer aufgerufen hat. */
-public record AgentAnswer(String answer, List<String> toolCalls) {
+/** Antwort des Agenten plus die Tool-Aufrufe und der Tokenverbrauch des gesamten Laufs. */
+public record AgentAnswer(String answer, List<AgentToolCall> toolCalls, long inputTokens, long outputTokens) {
 }
