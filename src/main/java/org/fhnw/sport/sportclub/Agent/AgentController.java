@@ -16,6 +16,7 @@ import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.servlet.mvc.method.annotation.SseEmitter;
 
 import java.io.IOException;
+import java.security.Principal;
 import java.util.List;
 import java.util.Map;
 import java.util.concurrent.ExecutorService;
@@ -32,10 +33,12 @@ public class AgentController {
     private static final long STREAM_TIMEOUT_MS = 120_000;
 
     private final AgentService agentService;
+    private final AgentRateLimiter rateLimiter;
     private final ExecutorService executor = Executors.newVirtualThreadPerTaskExecutor();
 
-    public AgentController(AgentService agentService) {
+    public AgentController(AgentService agentService, AgentRateLimiter rateLimiter) {
         this.agentService = agentService;
+        this.rateLimiter = rateLimiter;
     }
 
     public record AgentRequest(String question, List<AgentExchange> history) {
@@ -43,10 +46,13 @@ public class AgentController {
 
     /** Beantwortet eine Frage und liefert das Ergebnis am Stueck. */
     @PostMapping("/ask")
-    public ResponseEntity<?> ask(@RequestBody(required = false) AgentRequest request) {
+    public ResponseEntity<?> ask(@RequestBody(required = false) AgentRequest request, Principal principal) {
         String invalid = validate(request);
         if (invalid != null) {
             return ResponseEntity.badRequest().body(Map.of("error", invalid));
+        }
+        if (!rateLimiter.tryAcquire(principal.getName())) {
+            return tooManyRequests();
         }
         try {
             return ResponseEntity.ok(agentService.ask(request.question().trim(), historyOf(request), AgentListener.NONE));
@@ -62,10 +68,13 @@ public class AgentController {
      * Events: thinking, tool_call, tool_result, answer (Endergebnis) oder error.
      */
     @PostMapping(value = "/stream", produces = MediaType.TEXT_EVENT_STREAM_VALUE)
-    public ResponseEntity<?> stream(@RequestBody(required = false) AgentRequest request) {
+    public ResponseEntity<?> stream(@RequestBody(required = false) AgentRequest request, Principal principal) {
         String invalid = validate(request);
         if (invalid != null) {
             return ResponseEntity.badRequest().contentType(MediaType.APPLICATION_JSON).body(Map.of("error", invalid));
+        }
+        if (!rateLimiter.tryAcquire(principal.getName())) {
+            return tooManyRequests();
         }
         SseEmitter emitter = new SseEmitter(STREAM_TIMEOUT_MS);
         String question = request.question().trim();
@@ -96,6 +105,14 @@ public class AgentController {
             }
         });
         return ResponseEntity.ok().contentType(MediaType.TEXT_EVENT_STREAM).body(emitter);
+    }
+
+    private ResponseEntity<?> tooManyRequests() {
+        return ResponseEntity.status(HttpStatus.TOO_MANY_REQUESTS)
+                .contentType(MediaType.APPLICATION_JSON)
+                .header("Retry-After", String.valueOf(AgentRateLimiter.WINDOW.toSeconds()))
+                .body(Map.of("error", "Zu viele Fragen: hoechstens " + rateLimiter.limit()
+                        + " pro Minute. Bitte kurz warten."));
     }
 
     private static void send(SseEmitter emitter, String event, Object data) {

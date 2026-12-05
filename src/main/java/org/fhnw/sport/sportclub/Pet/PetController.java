@@ -1,5 +1,6 @@
 package org.fhnw.sport.sportclub.Pet;
 
+import org.springframework.data.domain.Sort;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
@@ -14,7 +15,7 @@ public class PetController {
     // Hole alle Pets
     @GetMapping("/pets")
     public List<Pet> all() {
-        return petRepository.findAll();
+        return petRepository.findAll(Sort.by("id"));
     }
     // Hole ein Pet per Id
     @GetMapping("/pets{id}")

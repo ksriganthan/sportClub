@@ -33,3 +33,6 @@ build/
 .vscode/
 
 .claude/settings.local.json
+
+### Gebaute React-UI (aus frontend/, siehe README) ###
+src/main/resources/static/

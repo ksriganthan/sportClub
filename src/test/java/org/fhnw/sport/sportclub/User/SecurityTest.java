@@ -1,5 +1,6 @@
 package org.fhnw.sport.sportclub.User;
 
+import org.fhnw.sport.sportclub.config.SecurityConfig;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
@@ -17,6 +18,7 @@ import static org.springframework.security.test.web.servlet.response.SecurityMoc
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.put;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.header;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.redirectedUrlPattern;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
@@ -45,16 +47,55 @@ class SecurityTest {
     }
 
     @Test
-    void seiteOhneAnmeldungLeitetZumLoginUm() throws Exception {
-        mvc.perform(get("/").accept(MediaType.TEXT_HTML))
+    void adminSeiteOhneAnmeldungLeitetZurStartseiteMitLoginUm() throws Exception {
+        mvc.perform(get("/swagger-ui.html").accept(MediaType.TEXT_HTML))
                 .andExpect(status().is3xxRedirection())
-                .andExpect(redirectedUrlPattern("**/login.html"));
+                .andExpect(redirectedUrlPattern("**/"));
     }
 
     @Test
-    void loginSeiteUndCsrfTokenSindOeffentlich() throws Exception {
-        mvc.perform(get("/login.html")).andExpect(status().isOk());
+    void reactAppUndCsrfTokenSindOeffentlich() throws Exception {
+        // Die gebaute UI liegt nur nach "npm run build" im Klassenpfad: 200 oder 404, aber nie 401/Redirect
+        for (String path : new String[]{"/", "/index.html", "/assets/index.js"}) {
+            int status = mvc.perform(get(path)).andReturn().getResponse().getStatus();
+            assertThat(status).as(path).isIn(200, 404);
+        }
         mvc.perform(get("/auth/csrf")).andExpect(status().isOk()).andExpect(jsonPath("$.token").isNotEmpty());
+    }
+
+    @Test
+    void sicherheitsHeaderWerdenGesetzt() throws Exception {
+        mvc.perform(get("/auth/csrf"))
+                .andExpect(header().string("Content-Security-Policy", SecurityConfig.CONTENT_SECURITY_POLICY))
+                .andExpect(header().string("X-Frame-Options", "DENY"))
+                .andExpect(header().string("X-Content-Type-Options", "nosniff"))
+                .andExpect(header().string("Referrer-Policy", "strict-origin-when-cross-origin"));
+    }
+
+    @Test
+    void nachFuenfFehlversuchenIstDerBenutzerGesperrt() throws Exception {
+        // Eigener Benutzer, damit die Sperre die anderen Tests nicht trifft
+        repository.save(new AppUser("sperrtest", passwordEncoder.encode("richtig"), Role.USER));
+        for (int i = 0; i < LoginAttemptService.MAX_FAILURES; i++) {
+            mvc.perform(formLogin("/login").user("sperrtest").password("falsch"))
+                    .andExpect(status().isUnauthorized());
+        }
+        // Auch das richtige Passwort hilft waehrend der Sperre nicht
+        mvc.perform(formLogin("/login").user("sperrtest").password("richtig"))
+                .andExpect(status().isTooManyRequests())
+                .andExpect(jsonPath("$.error").value(org.hamcrest.Matchers.containsString("Fehlversuche")))
+                .andExpect(unauthenticated());
+    }
+
+    @Test
+    void auchUnbekannteBenutzernamenWerdenGesperrt() throws Exception {
+        // Sonst liesse sich an der Sperre (429 vs. 401) ablesen, welche Benutzernamen existieren
+        for (int i = 0; i < LoginAttemptService.MAX_FAILURES; i++) {
+            mvc.perform(formLogin("/login").user("gibtsnicht").password("falsch"))
+                    .andExpect(status().isUnauthorized());
+        }
+        mvc.perform(formLogin("/login").user("gibtsnicht").password("falsch"))
+                .andExpect(status().isTooManyRequests());
     }
 
     @Test
@@ -123,6 +164,17 @@ class SecurityTest {
     void userDarfKeineAdminWerkzeuge() throws Exception {
         mvc.perform(get("/v3/api-docs")).andExpect(status().isForbidden());
         mvc.perform(get("/swagger-ui.html")).andExpect(status().isForbidden());
+        mvc.perform(get("/h2-console/")).andExpect(status().isForbidden());
+    }
+
+    @Test
+    @WithMockUser(roles = "ADMIN")
+    void adminDarfH2ConsoleImFrameOeffnen() throws Exception {
+        // MockMvc kennt nur das DispatcherServlet, nicht das H2-Servlet: 404 heisst hier "Sicherheit passiert"
+        int status = mvc.perform(get("/h2-console/"))
+                .andExpect(header().string("X-Frame-Options", "SAMEORIGIN"))
+                .andReturn().getResponse().getStatus();
+        assertThat(status).isIn(200, 404);
     }
 
     @Test

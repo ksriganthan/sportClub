@@ -1,5 +1,6 @@
 package org.fhnw.sport.sportclub.Coach;
 
+import org.springframework.data.domain.Sort;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -21,7 +22,7 @@ public class CoachController {
 
     @GetMapping()
     public List<Coach> getCoaches() {
-        return repository.findAll();
+        return repository.findAll(Sort.by("coachID"));
     }
 
     @GetMapping("/{id}")

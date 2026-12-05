@@ -36,6 +36,10 @@ public class LoadUsers implements CommandLineRunner {
     public void run(String... args) {
         create("admin", adminPassword, Role.ADMIN);
         create("user", userPassword, Role.USER);
+        if ("admin".equals(adminPassword)) {
+            log.warn("Admin nutzt das Entwicklungspasswort 'admin'. Ausserhalb der Entwicklung "
+                    + "SPORTCLUB_SECURITY_ADMIN_PASSWORD setzen (wirkt nur, solange der Benutzer noch nicht existiert).");
+        }
     }
 
     private void create(String username, String password, Role role) {

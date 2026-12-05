@@ -64,6 +64,17 @@ class TransferServiceTest {
     }
 
     @Test
+    void transferAktualisiertKaderUndTrainer() {
+        service.transfer(messi.getPlayerID(), new TransferRequest(madrid.getTeamID(), new BigDecimal("200")));
+
+        org.assertj.core.api.Assertions.assertThat(madrid.getPlayers()).contains(messi);
+        org.assertj.core.api.Assertions.assertThat(barcelona.getPlayers()).doesNotContain(messi);
+        assertEquals("Carlo Ancelotti", messi.getCoach().getName());
+        org.assertj.core.api.Assertions.assertThat(barcelona.getCoaches().getFirst().getPlayers()).doesNotContain(messi);
+        org.assertj.core.api.Assertions.assertThat(madrid.getCoaches().getFirst().getPlayers()).contains(messi);
+    }
+
+    @Test
     void zuWenigNetWorthWirdAbgelehnt() {
         assertThrows(TransferRejectedException.class,
                 () -> service.transfer(messi.getPlayerID(), new TransferRequest(madrid.getTeamID(), new BigDecimal("600"))));

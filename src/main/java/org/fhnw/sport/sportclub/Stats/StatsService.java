@@ -1,5 +1,6 @@
 package org.fhnw.sport.sportclub.Stats;
 
+import org.springframework.data.domain.Sort;
 import org.fhnw.sport.sportclub.Player.Player;
 import org.fhnw.sport.sportclub.Player.PlayerRepository;
 import org.fhnw.sport.sportclub.PlayerSkill.PlayerSkill;
@@ -33,13 +34,14 @@ public class StatsService {
         List<PlayerRanking> ranking = playerRepository.findAll().stream()
                 .map(p -> new PlayerRanking(p.getPlayerID(), p.getName(), teamNameOf(p, teams),
                         total(p), average(p)))
-                .sorted(Comparator.comparingInt(PlayerRanking::totalSkill).reversed())
+                .sorted(Comparator.comparingInt(PlayerRanking::totalSkill).reversed()
+                        .thenComparing(PlayerRanking::name))
                 .toList();
         return limit == null || limit >= ranking.size() ? ranking : ranking.subList(0, Math.max(limit, 0));
     }
 
     public List<TeamStats> teamStats() {
-        return teamRepository.findAll().stream().map(t -> {
+        return teamRepository.findAll(Sort.by("teamID")).stream().map(t -> {
             List<Player> players = t.getPlayers();
             double avg = round(players.stream().mapToDouble(StatsService::average).average().orElse(0));
             String best = players.stream().max(Comparator.comparingInt(StatsService::total))
@@ -50,7 +52,7 @@ public class StatsService {
 
     public List<SkillStats> skillStats() {
         List<Player> players = playerRepository.findAll();
-        return skillRepository.findAll().stream().map(s -> {
+        return skillRepository.findAll(Sort.by("skillID")).stream().map(s -> {
             List<Entry> entries = players.stream()
                     .flatMap(p -> p.getSkills().stream()
                             .filter(ps -> s.getSkillID().equals(ps.getKey().getSkillID()))

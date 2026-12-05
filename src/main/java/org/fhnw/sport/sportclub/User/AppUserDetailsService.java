@@ -11,9 +11,11 @@ import org.springframework.stereotype.Service;
 public class AppUserDetailsService implements UserDetailsService {
 
     private final AppUserRepository repository;
+    private final LoginAttemptService loginAttempts;
 
-    public AppUserDetailsService(AppUserRepository repository) {
+    public AppUserDetailsService(AppUserRepository repository, LoginAttemptService loginAttempts) {
         this.repository = repository;
+        this.loginAttempts = loginAttempts;
     }
 
     @Override
@@ -23,6 +25,8 @@ public class AppUserDetailsService implements UserDetailsService {
         return User.withUsername(user.getUsername())
                 .password(user.getPasswordHash())
                 .roles(user.getRole().name())
+                // Gesperrt nach zu vielen Fehlversuchen; Spring prueft das vor dem Passwort
+                .accountLocked(loginAttempts.isBlocked(username))
                 .build();
     }
 }

@@ -3,3 +3,5 @@ target/
 .claude/
 .idea/
 *.iml
+frontend/node_modules/
+src/main/resources/static/

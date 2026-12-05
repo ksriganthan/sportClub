@@ -1,5 +1,6 @@
 package org.fhnw.sport.sportclub.Stadium;
 
+import org.springframework.data.domain.Sort;
 import org.fhnw.sport.sportclub.Coach.Coach;
 import org.fhnw.sport.sportclub.Coach.CoachNotFoundException;
 import org.fhnw.sport.sportclub.Coach.CoachRepository;
@@ -22,7 +23,7 @@ public class StadiumController {
 
     @GetMapping()
     public List<Stadium> getStadiums() {
-        return repository.findAll();
+        return repository.findAll(Sort.by("stadiumID"));
     }
 
     @GetMapping("/{id}")

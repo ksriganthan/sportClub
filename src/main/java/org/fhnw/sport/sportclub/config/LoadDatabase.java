@@ -32,7 +32,11 @@ import java.util.EnumMap;
 import java.util.List;
 import java.util.Map;
 
-/** Befuellt die In-Memory-DB bei jedem Start mit den La-Liga-Teams 2014/15 aus {@link LaLigaSeeds}. */
+/**
+ * Befuellt eine leere Datenbank einmalig mit den La-Liga-Teams 2014/15 aus {@link LaLigaSeeds}.
+ * Sind schon Teams vorhanden (PostgreSQL nach dem ersten Start), passiert nichts, damit
+ * Aenderungen wie Transfers erhalten bleiben.
+ */
 @Component
 public class LoadDatabase implements CommandLineRunner {
     private static final Logger log = LoggerFactory.getLogger(LoadDatabase.class);
@@ -61,6 +65,10 @@ public class LoadDatabase implements CommandLineRunner {
     @Override
     @Transactional
     public void run(String... args) throws Exception {
+        if (teamRepository.count() > 0) {
+            log.info("Datenbank enthaelt bereits {} Teams, Testdaten werden nicht geladen", teamRepository.count());
+            return;
+        }
         Map<SkillType, Skill> skills = new EnumMap<>(SkillType.class);
         for (SkillType type : List.of(SkillType.Attack, SkillType.Defence, SkillType.Keeper,
                 SkillType.Mental, SkillType.Technic, SkillType.Physic)) {

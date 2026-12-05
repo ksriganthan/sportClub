@@ -1,5 +1,6 @@
 package org.fhnw.sport.sportclub.Skill;
 
+import org.springframework.data.domain.Sort;
 import org.fhnw.sport.sportclub.Coach.Coach;
 import org.fhnw.sport.sportclub.Coach.CoachNotFoundException;
 import org.fhnw.sport.sportclub.Coach.CoachRepository;
@@ -24,7 +25,7 @@ public class SkillController {
 
     @GetMapping()
     public List<Skill> getSkills() {
-        return repository.findAll();
+        return repository.findAll(Sort.by("skillID"));
     }
 
     @GetMapping("/{id}")

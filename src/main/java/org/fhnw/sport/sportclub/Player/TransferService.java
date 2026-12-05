@@ -1,5 +1,6 @@
 package org.fhnw.sport.sportclub.Player;
 
+import org.fhnw.sport.sportclub.Coach.Coach;
 import org.fhnw.sport.sportclub.Team.Team;
 import org.fhnw.sport.sportclub.Team.TeamNotFoundException;
 import org.fhnw.sport.sportclub.Team.TeamRepository;
@@ -55,7 +56,22 @@ public class TransferService {
         if (source != null) {
             source.setNetWorth(source.getNetWorth().add(fee));
         }
+        // Beide Seiten der Beziehung pflegen, damit Abfragen in derselben Transaktion den neuen Kader sehen
+        if (source != null) {
+            source.getPlayers().remove(player);
+        }
+        target.getPlayers().add(player);
         player.setCurrentTeam(target);
+        // Der Spieler wechselt zum Trainer des neuen Teams (sonst bliebe der alte Trainer zugeordnet)
+        if (player.getCoach() != null) {
+            player.getCoach().getPlayers().remove(player);
+            player.setCoach(null);
+        }
+        if (!target.getCoaches().isEmpty()) {
+            Coach coach = target.getCoaches().getFirst();
+            player.setCoach(coach);
+            coach.getPlayers().add(player);
+        }
         return playerRepository.save(player);
     }
 

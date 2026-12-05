@@ -1,205 +1,183 @@
 # Sport Club Management System
 
-Ein Spring Boot Demo-Projekt zur Verwaltung von Sportclubs mit Teams, Spielern, Trainern, Stadien und Skills.
+Spring-Boot-Anwendung zur Verwaltung eines Fussball-Ligabetriebs (La Liga 2014/15) mit React-Oberfläche, PostgreSQL, Rollen-basiertem Login und einem KI-Assistenten (Claude) mit Tool-Calling.
 
-## 📋 Projektbeschreibung
+## Funktionen
 
-Dieses Projekt demonstriert die Struktur und gängige Praktiken von Spring Boot Anwendungen. Es implementiert ein vollständiges Sport Club Management System mit RESTful APIs zur Verwaltung von:
+- **Übersicht**: Kennzahlen, Top-10-Rangliste, Skill-Statistik, Teamvergleich und eine KI-Zusammenfassung der Liga
+- **Spieler**: Tabelle mit Suche und Filter, Detailansicht mit Skill-Profil und Bild (Wikimedia, sonst Initialen)
+- **Teams**: Kader, Trainer, Stadion und Budget je Team
+- **Transfers**: Spieler zwischen Teams verschieben; die Ablösesumme wird zwischen den Budgets umgebucht
+- **Admin**: Spieler anlegen, bearbeiten und löschen, Benutzer anlegen, Rollen vergeben und Benutzer löschen
+- **Assistent**: aufklappbarer Chat unten rechts. Er beantwortet Fragen zu den Daten über lesende Tools und zeigt jeden Tool-Aufruf live (Server-Sent Events). Der Verlauf umfasst die letzten 5 Fragen.
 
-- **Teams** - Fußballmannschaften mit Budget
-- **Spieler** - Spieler mit Skills und Zuordnung zu Teams
-- **Trainer (Coaches)** - Trainer mit Beziehungen zu Spielern und Teams
-- **Stadien** - Spielstätten mit Name und Ort
-- **Skills** - Verschiedene Fähigkeitstypen (Technik, Physik, Mental, etc.)
-- **Player Skills** - Bewertung der Spielerfähigkeiten
+## Technologie
 
-## 🛠️ Technologie-Stack
+| Bereich | Stack |
+|---|---|
+| Backend | Java 25, Spring Boot 3.5.7, Spring Data JPA, Spring Security, springdoc-openapi 2.9 |
+| Datenbank | PostgreSQL 17 (Docker Compose), Flyway-Migrationen; H2 für Tests und Profil `h2` |
+| Frontend | React 19, TypeScript, Vite, TanStack Query, lucide-react |
+| KI | Anthropic Java SDK, Modell `claude-haiku-5-5` |
+| Tests | JUnit 5, MockMvc, Testcontainers (PostgreSQL), Vitest + Testing Library |
 
-- **Java 25**
-- **Spring Boot 3.5.7**
-- **Spring Data JPA** - Datenbankzugriff
-- **Spring Web** - RESTful API
-- **H2 Database** - In-Memory Datenbank
-- **Maven** - Build Management
+## Schnellstart
 
-## 📦 Dependencies
+Voraussetzungen: JDK 25, Docker (Desktop) und Node.js 22 (nur für die Frontend-Entwicklung).
 
-```xml
-<dependencies>
-    <dependency>
-        <groupId>org.springframework.boot</groupId>
-        <artifactId>spring-boot-starter-data-jpa</artifactId>
-    </dependency>
-    <dependency>
-        <groupId>org.springframework.boot</groupId>
-        <artifactId>spring-boot-starter-web</artifactId>
-    </dependency>
-    <dependency>
-        <groupId>com.h2database</groupId>
-        <artifactId>h2</artifactId>
-        <scope>runtime</scope>
-    </dependency>
-    <dependency>
-        <groupId>org.springframework.boot</groupId>
-        <artifactId>spring-boot-starter-test</artifactId>
-        <scope>test</scope>
-    </dependency>
-</dependencies>
+**Windows** (PowerShell oder Eingabeaufforderung, im Projektordner):
+
+```powershell
+.\start.cmd          # mit PostgreSQL (Docker), Daten bleiben erhalten
+.\start.cmd -H2      # ohne Docker, Daten nur im Speicher
 ```
 
-## 🚀 Installation & Start
+`start.cmd` erledigt die einzelnen Schritte selbst:
+- Es setzt `JAVA_HOME`, falls nötig.
+- Es startet Docker Desktop, wenn es nicht läuft, und wartet, bis es bereit ist.
+- Es baut beim ersten Mal das Frontend.
+- Danach startet es die App.
 
-### Voraussetzungen
+Beenden mit `Strg+C`.
 
-- Java 25 oder höher
-- Maven 3.x
+**Manuell** (macOS/Linux, sinngemäss auch Windows):
 
-### Projekt starten
-
-1. Repository klonen
 ```bash
-git clone https://github.com/ksriganthan/sportClub.git
-cd sportClub
+# Docker muss laufen
+cd frontend
+npm ci
+npm run build        # legt die Dateien in src/main/resources/static ab
+cd ..
+./mvnw spring-boot:run    # Windows PowerShell: .\mvnw.cmd spring-boot:run
 ```
 
-2. Mit Maven Wrapper starten (Linux/Mac)
-```bash
-./mvnw spring-boot:run
-```
+In Windows PowerShell 5.1 funktioniert `&&` nicht, die Befehle darum einzeln ausführen.
 
-Oder für Windows:
-```bash
-mvnw.cmd spring-boot:run
-```
+Danach unter **http://localhost:27000** anmelden:
 
-3. Alternativ: JAR bauen und ausführen
+| Benutzer | Passwort | Rolle |
+|---|---|---|
+| `admin` | `admin` | ADMIN |
+| `user` | `user` | USER |
+
+Frontend und Backend lassen sich auch in einem Schritt bauen. Node wird dabei lokal installiert, die Frontend-Tests laufen mit:
+
 ```bash
-./mvnw clean package
+./mvnw -Pfrontend clean package
 java -jar target/sportClub-0.0.1-SNAPSHOT.jar
 ```
 
-Die Anwendung startet standardmäßig auf `http://localhost:8080`
+### Frontend-Entwicklung
 
-## 📊 Datenmodell
-
-### Entities
-
-- **Coach** - Trainer mit Name, Teams und Spieler-Liste
-- **Player** - Spieler mit Name, Coach und aktuellem Team
-- **Team** - Mannschaft mit Name, Budget, Spielern und Trainern
-- **Stadium** - Stadion mit Name und Ort
-- **Skill** - Fähigkeitstypen (Technic, Physic, Mental, Defence, Attack, Keeper)
-- **PlayerSkill** - Verknüpfung zwischen Spieler und Skill mit Rating (0-100)
-
-### Beziehungen
-
-- `Coach` ↔ `Player` (1:n)
-- `Coach` ↔ `Team` (m:n)
-- `Player` ↔ `Team` (n:1)
-- `Player` ↔ `Skill` über `PlayerSkill` (m:n mit Attribut)
-- `Team` ↔ `Stadium` (1:1)
-
-## 🔌 API Endpoints
-
-### Stadiums
-
-```
-GET    /stadiums           - Alle Stadien abrufen
-GET    /stadiums/{id}      - Einzelnes Stadion abrufen
-PUT    /stadiums/{id}      - Stadion aktualisieren
-```
-
-### Spieler-Transfer
-
-```
-POST   /players/{id}/transfer  - Body: {"targetTeamId": 2, "fee": 200.0}
-```
-
-### Weitere Endpoints
-
-Das Projekt enthält Controller für:
-- Teams
-- Spieler
-- Trainer
-- Skills
-- Player Skills
-
-## 💾 Testdaten
-
-Die Anwendung lädt beim Start automatisch Testdaten über die `LoadDatabase` Komponente:
-
-**Beispieldaten:**
-- Trainer: Pep Guardiola, Jose Mourinho
-- Spieler: Lionel Messi, Cristiano Ronaldo
-- Teams: FC Barcelona, Real Madrid
-- Skills: Technic, Physic, Mental, Defence, Attack, Keeper
-- Player Skills mit Ratings (0-100)
-
-## 🗄️ H2 Datenbank Console
-
-Die H2 Console ist verfügbar unter: `http://localhost:8080/h2-console`
-
-**Verbindungsdetails:**
-- JDBC URL: `jdbc:h2:mem:testdb`
-- Username: `sa`
-- Password: (leer lassen)
-
-## 📝 Projektstruktur
-
-```
-src/
-├── main/
-│   ├── java/org/fhnw/sport/sportclub/
-│   │   ├── Coach/              - Coach Entity, Repository, Controller
-│   │   ├── Player/             - Player Entity, Repository, Controller
-│   │   ├── Team/               - Team Entity, Repository, Controller
-│   │   ├── Stadium/            - Stadium Entity, Repository, Controller
-│   │   ├── Skill/              - Skill Entity, Repository, SkillType Enum
-│   │   ├── PlayerSkill/        - PlayerSkill Entity, Repository, Key
-│   │   ├── Pet/                - Pet Entity, Repository, Controller
-│   │   ├── config/             - LoadDatabase (Testdaten)
-│   │   └── SportClubApplication.java
-│   └── resources/
-└── test/
-    └── java/org/fhnw/sport/sportclub/
-```
-
-## 🎯 Features
-
-- ✅ RESTful API Architektur
-- ✅ JPA/Hibernate für ORM
-- ✅ Bidirektionale Beziehungen (OneToMany, ManyToMany, OneToOne)
-- ✅ JSON Serialisierung mit Jackson (`@JsonIdentityInfo`, `@JsonManagedReference`)
-- ✅ Exception Handling (Custom NotFoundExceptions)
-- ✅ Automatisches Laden von Testdaten
-- ✅ H2 In-Memory Datenbank
-- ✅ Composite Keys für Join-Tabellen
-
-## 🧪 Testing
-
-Tests ausführen:
 ```bash
-./mvnw test
+./mvnw spring-boot:run      # Backend auf 27000
+cd frontend && npm run dev  # Vite auf http://localhost:5173, leitet API-Aufrufe an 27000 weiter
 ```
 
-## 📖 Lernziele
+`npm test` startet die Frontend-Tests, `npm run typecheck` die Typprüfung.
 
-Dieses Demo-Projekt vermittelt:
-- Spring Boot Grundstruktur
-- RESTful API Design
-- JPA Entity Relationships
-- Repository Pattern
-- Dependency Injection
-- Transaction Management
-- Exception Handling
-- Maven Build Management
+## Datenbank
 
-## 👤 Autor
+- **PostgreSQL** läuft über `compose.yaml` (`postgres:17-alpine`, Datenbank, Benutzer und Passwort `sportclub`, nur an `127.0.0.1:5432` gebunden, Volume `sportclub-db`). Spring Boot startet den Container beim Hochfahren, stoppt ihn aber nicht (`lifecycle-management=start-only`).
+- **Schema** über Flyway (`src/main/resources/db/migration`). Hibernate validiert nur (`ddl-auto=validate`). Schemaänderungen kommen als neue Datei `V2__...sql`, eine bereits angewendete Migration wird nie geändert.
+- **Startdaten**: `LoadDatabase` befüllt die DB nur, wenn sie leer ist. Geladen werden 20 Teams mit Stadion und Trainer, 239 Spieler und die Skill-Ratings. Danach bleiben alle Änderungen über Neustarts hinweg erhalten.
+- **Zurücksetzen**: `docker compose down -v` löscht das Volume, beim nächsten Start wird neu befüllt.
+- **Ohne Docker**: `./mvnw spring-boot:run -Dspring-boot.run.profiles=h2` nutzt H2 im Speicher und befüllt die Daten bei jedem Start neu. Die H2-Console liegt dann unter `/h2-console` (nur Admin).
 
-**FHNW Sport Club Project**
-- Organization: `org.fhnw.sriganthan`
-- Repository: [ksriganthan/sportClub](https://github.com/ksriganthan/sportClub)
+### Konfiguration über Umgebungsvariablen
 
-## 📄 Lizenz
+| Variable | Standard | Zweck |
+|---|---|---|
+| `DB_URL` | `jdbc:postgresql://localhost:5432/sportclub` | JDBC-URL |
+| `DB_USER` / `DB_PASSWORD` | `sportclub` / `sportclub` | DB-Zugang, `DB_PASSWORD` gilt auch für `compose.yaml` |
+| `SPORTCLUB_SECURITY_ADMIN_PASSWORD` | `admin` | Startpasswort des Admins (nur beim ersten Anlegen) |
+| `SPORTCLUB_SECURITY_USER_PASSWORD` | `user` | Startpasswort des Users (nur beim ersten Anlegen) |
+| `ANTHROPIC_API_KEY` | – | Für Zusammenfassung und Assistent. Ohne Schlüssel startet die App trotzdem, diese beiden Funktionen antworten dann mit 503. |
 
-Dieses Projekt dient zu Lern- und Demonstrationszwecken.
+## Sicherheit
+
+- **Login**: Formular-Login mit Session-Cookie (`HttpOnly`, `SameSite=Lax`, 30 min). Die React-App schickt `POST /login` per fetch und bekommt JSON (200, 401 oder 429) zurück. Passwörter liegen als `{bcrypt}`-Hash in der Tabelle `app_user`.
+- **Rollen**:
+  - **USER** darf alle GETs und den Assistenten (`POST /agent/**`).
+  - **ADMIN** darf zusätzlich alles Ändernde, die Benutzerverwaltung (`/users`), Swagger und die H2-Console.
+  - Die Oberfläche selbst ist öffentlich, sie enthält keine Daten.
+- **CSRF**: Alle POST-, PUT- und DELETE-Aufrufe brauchen den Header `X-CSRF-TOKEN`. Die UI holt das Token über `GET /auth/me` bzw. `GET /auth/csrf`.
+- **Brute-Force-Schutz**: Nach 5 Fehlversuchen ist ein Benutzername 5 Minuten gesperrt (429). Das gilt auch für unbekannte Namen, damit sich nicht erraten lässt, welche Benutzer existieren.
+- **Rate-Limit Assistent**: 10 Anfragen pro Minute und Benutzer, darüber 429 mit `Retry-After`. Einstellbar über `sportclub.agent.requests-per-minute`.
+- **Sessions**: Ändert ein Admin die Rolle eines Benutzers oder löscht ihn, endet dessen laufende Session sofort (401).
+- **Schutzregeln**: Ein Admin kann sich weder selbst die Admin-Rolle entziehen noch sich selbst löschen. Der letzte Admin bleibt immer erhalten (409).
+- **Header**:
+  - Content-Security-Policy: nur eigene Skripte, Bilder zusätzlich von `*.wikimedia.org`.
+  - `X-Frame-Options: DENY`, `Referrer-Policy`, `Permissions-Policy`.
+- **Fehler** kommen als RFC-7807-`ProblemDetail`, ohne Stacktraces.
+
+**Für einen produktiven Betrieb**:
+- Startpasswörter und `DB_PASSWORD` setzen.
+- HTTPS vor die App stellen und `server.servlet.session.cookie.secure=true` setzen.
+- Swagger abschalten mit `springdoc.api-docs.enabled=false` und `springdoc.swagger-ui.enabled=false`.
+
+## API
+
+Die vollständige Dokumentation gibt es in Swagger UI unter `/swagger-ui.html` (als Admin angemeldet).
+
+| Methode & Pfad | Rolle | Beschreibung |
+|---|---|---|
+| `GET /players`, `/players/{id}` | USER | Spieler mit Skills |
+| `POST /players` | ADMIN | Spieler anlegen: `{name, teamId, imageUrl?, imageSource?, skills: {Technic: 80, ...}}` |
+| `PUT /players/{id}` | ADMIN | Name, Bild und Skills ändern (das Team wird per Transfer geändert) |
+| `DELETE /players/{id}` | ADMIN | Spieler löschen |
+| `POST /players/{id}/transfer` | ADMIN | `{targetTeamId, fee}`. Fehlercodes: 400 bei ungültiger Summe, 409 bei zu wenig Budget oder gleichem Team, 404 bei unbekanntem Spieler oder Team. |
+| `GET /teams`, `/coaches`, `/stadiums`, `/skills` | USER | Stammdaten |
+| `PUT /stadiums/{id}` | ADMIN | Stadion ändern |
+| `GET /stats/players?limit=`, `/stats/teams`, `/stats/skills` | USER | Ranglisten und Aggregationen |
+| `GET /stats/summary` | USER | KI-Zusammenfassung (503 ohne API-Zugang) |
+| `POST /agent/ask` | USER | `{question, history?}`: Antwort des Assistenten |
+| `POST /agent/stream` | USER | Dieselbe Antwort als SSE (`thinking`, `tool_call`, `tool_result`, `answer`, `error`) |
+| `GET /users` | ADMIN | Benutzer auflisten (ohne Passwort-Hash) |
+| `POST /users` | ADMIN | `{username, password, role}`: Name mit 3–50 Zeichen, Passwort mit 8–72 Zeichen |
+| `PUT /users/{id}/role` | ADMIN | `{role: "ADMIN" \| "USER"}` |
+| `DELETE /users/{id}` | ADMIN | Benutzer löschen |
+| `GET /auth/me` | angemeldet | Benutzer, Rollen und CSRF-Token |
+| `POST /login`, `POST /logout` | – | An- und Abmelden |
+
+## Datenmodell
+
+Coach 1:n Player, Coach m:n Team, Player n:1 Team, Team 1:1 Stadium, Player m:n Skill über `PlayerSkill` (Rating 0–100). Die Skills sind Technic, Physic, Mental, Defence, Attack und Keeper. Torhüter haben keinen Attack-Skill, Feldspieler keinen Keeper-Skill.
+
+## Projektstruktur
+
+```
+compose.yaml                  PostgreSQL für die Entwicklung
+frontend/                     React-App (Vite); Build landet in src/main/resources/static
+  src/api/                    fetch-Client (CSRF, Fehler), React-Query-Hooks
+  src/pages/                  Übersicht, Spieler, Teams, Benutzer, Login
+  src/components/             Chat-Widget, Spieler-Drawer, UI-Bausteine
+src/main/java/org/fhnw/sport/sportclub/
+  Player/ Team/ Coach/ ...    je Entity: Entity, Repository, Controller, NotFoundException
+  Player/PlayerService        Anlegen/Ändern/Löschen; TransferService für Transfers
+  Stats/                      Ranglisten, Aggregationen, KI-Zusammenfassung
+  Agent/                      Assistent mit Tool-Use-Schleife, Tools, Rate-Limit
+  User/                       Benutzer, Login-Sperre, Benutzerverwaltung
+  config/                     SecurityConfig, ApiExceptionHandler, LoadDatabase, LoadUsers
+src/main/resources/db/migration/   Flyway-Skripte
+tools/fetch-player-images.mjs      erzeugt einmalig data/player-images.json
+```
+
+## Tests
+
+```bash
+./mvnw test                   # Backend
+cd frontend && npm test       # Frontend
+```
+
+- Die meisten Backend-Tests laufen gegen H2 (`src/test/resources/config/application.properties`).
+- `EndToEndTest` und `PostgresMigrationTest` starten über Testcontainers ein echtes PostgreSQL. Ohne laufendes Docker werden sie übersprungen.
+- `EndToEndTest` spricht die App über echtes HTTP an, mit Cookies und CSRF wie ein Browser. Abgedeckt sind:
+  - Login und Rollen
+  - Spieler-CRUD und Transfer
+  - Benutzerverwaltung inklusive sofort beendeter Sessions
+  - der SSE-Stream des Assistenten
+
+## Lizenz
+
+Lern- und Demonstrationsprojekt der FHNW.
