@@ -16,6 +16,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.http.MediaType;
+import org.springframework.security.test.context.support.WithMockUser;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -23,6 +24,7 @@ import java.math.BigDecimal;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.csrf;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
@@ -138,15 +140,16 @@ class TransferServiceTest {
     }
 
     @Test
+    @WithMockUser(roles = "ADMIN")
     void httpStatuscodes() throws Exception {
         String url = "/players/" + messi.getPlayerID() + "/transfer";
-        mvc.perform(post(url).contentType(MediaType.APPLICATION_JSON)
+        mvc.perform(post(url).with(csrf()).contentType(MediaType.APPLICATION_JSON)
                 .content("{\"targetTeamId\":" + madrid.getTeamID() + ",\"fee\":200}")).andExpect(status().isOk());
-        mvc.perform(post(url).contentType(MediaType.APPLICATION_JSON)
+        mvc.perform(post(url).with(csrf()).contentType(MediaType.APPLICATION_JSON)
                 .content("{\"targetTeamId\":" + madrid.getTeamID() + ",\"fee\":5000}")).andExpect(status().isConflict());
-        mvc.perform(post(url).contentType(MediaType.APPLICATION_JSON)
+        mvc.perform(post(url).with(csrf()).contentType(MediaType.APPLICATION_JSON)
                 .content("{\"targetTeamId\":" + madrid.getTeamID() + ",\"fee\":-5}")).andExpect(status().isBadRequest());
-        mvc.perform(post("/players/-1/transfer").contentType(MediaType.APPLICATION_JSON)
+        mvc.perform(post("/players/-1/transfer").with(csrf()).contentType(MediaType.APPLICATION_JSON)
                 .content("{\"targetTeamId\":" + madrid.getTeamID() + ",\"fee\":1}")).andExpect(status().isNotFound());
     }
 }

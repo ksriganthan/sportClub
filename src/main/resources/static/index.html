@@ -59,9 +59,28 @@
   .bar > i.hi { background: var(--good); }
   .bar > i.lo { background: var(--bad); }
 
+  /* Spielerbild: Initialen liegen darunter und bleiben sichtbar, wenn kein Bild da ist oder es nicht laedt */
+  .avatar { position: relative; flex: none; width: var(--s); height: var(--s); border-radius: 50%;
+    overflow: hidden; display: inline-grid; place-items: center; vertical-align: middle; }
+  .avatar-ini { width: 100%; height: 100%; display: grid; place-items: center; color: #fff; font-weight: 600;
+    font-size: calc(var(--s) * .38); background: hsl(var(--h) 45% 45%); }
+  .avatar img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 15%;
+    background: var(--card); }
+  .card-head { display: flex; gap: 12px; align-items: center; }
+  .card-head > div { min-width: 0; }
+  .credit { font-size: 11px; color: var(--muted); text-decoration: none; }
+  .credit:hover { text-decoration: underline; }
+  .rank-name { display: inline-flex; align-items: center; gap: 8px; min-width: 0; }
+  footer.note { max-width: 1100px; margin: 0 auto; padding: 0 16px 24px; color: var(--muted); font-size: 12px; }
+  footer.note a { color: inherit; }
+
   .state { text-align: center; color: var(--muted); padding: 40px 0; }
   .error { color: var(--bad); }
   [hidden] { display: none !important; }
+  .userbar { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+  .userbar #whoami { font-size: 13px; margin-right: 4px; }
+  .role { display: inline-block; font-size: 11px; font-weight: 600; letter-spacing: .03em; border-radius: 999px;
+    padding: 1px 8px; margin-left: 4px; background: var(--accent-soft); color: var(--accent); }
 
   /* Chat mit dem Agenten */
   .chat { max-width: 820px; display: flex; flex-direction: column; gap: 14px; }
@@ -113,7 +132,11 @@
     <h1>Sport Club Übersicht</h1>
     <small id="updated"></small>
   </div>
-  <button id="reload">Neu laden</button>
+  <div class="userbar">
+    <span id="whoami" class="none"></span>
+    <button id="reload">Neu laden</button>
+    <button id="logout">Abmelden</button>
+  </div>
 </header>
 <main>
   <section class="stats" id="stats"></section>
@@ -135,6 +158,8 @@
     </div>
   </section>
 </main>
+<footer class="note">Spielerbilder: Vorschaubilder von <a href="https://commons.wikimedia.org/" target="_blank" rel="noopener">Wikimedia Commons</a>
+  über Wikipedia; Urheber und Lizenz stehen auf der jeweils verlinkten Seite.</footer>
 
 <script>
 const ENDPOINTS = {
@@ -166,6 +191,7 @@ async function fetchAll(endpoints) {
   const entries = await Promise.all(Object.entries(endpoints).map(async ([k, url]) => {
     try {
       const r = await fetch(url);
+      if (r.status === 401) toLogin();   // Session abgelaufen
       if (!r.ok) throw new Error(r.status);
       return [k, await r.json()];
     } catch (e) {
@@ -175,7 +201,30 @@ async function fetchAll(endpoints) {
   return Object.fromEntries(entries);
 }
 
+// ---------- Anmeldung ----------
+let me = null;   // { username, roles, csrf: { headerName, token } }
+
+const toLogin = () => { location.href = '/login.html'; };
+
+async function loadMe() {
+  const r = await fetch('/auth/me');
+  if (r.status === 401) return toLogin();
+  me = await r.json();
+  document.getElementById('whoami').innerHTML =
+    `${esc(me.username)}${me.roles.map(role => `<span class="role">${esc(role)}</span>`).join('')}`;
+}
+
+// POST-Anfragen brauchen das CSRF-Token der Session
+const csrfHeaders = () => me ? { [me.csrf.headerName]: me.csrf.token } : {};
+
+document.getElementById('logout').onclick = async () => {
+  await fetch('/logout', { method: 'POST', headers: csrfHeaders() }).catch(() => {});
+  toLogin();
+};
+
 async function load() {
+  await loadMe();
+  if (!me) return;
   [data, stats] = await Promise.all([fetchAll(ENDPOINTS), fetchAll(STATS)]);
   document.getElementById('updated').textContent =
     'Stand: ' + new Date().toLocaleTimeString('de-CH');
@@ -213,6 +262,19 @@ function cardTeam(t) {
     </dl>`;
 }
 
+const initials = name => String(name ?? '?').split(/\s+/).filter(Boolean).slice(0, 2)
+  .map(w => w[0]).join('').toUpperCase();
+const hueOf = name => [...String(name ?? '')].reduce((h, c) => (h * 31 + c.charCodeAt(0)) % 360, 0);
+
+// Rundes Spielerbild; faellt bei fehlendem oder defektem Bild auf Initialen zurueck
+function avatar(p, size) {
+  const ini = `<span class="avatar-ini" style="--h:${hueOf(p.name)}">${esc(initials(p.name))}</span>`;
+  const img = p.imageUrl
+    ? `<img src="${esc(p.imageUrl)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">`
+    : '';
+  return `<span class="avatar" style="--s:${size}px" title="${esc(p.name)}">${ini}${img}</span>`;
+}
+
 function cardPlayer(p) {
   // Team/Coach sind am Player per @JsonBackReference nicht im JSON, daher über Gegenseite auflösen
   const team = data.teams.find(t => (t.players || []).some(x => x.playerID === p.playerID));
@@ -225,7 +287,10 @@ function cardPlayer(p) {
     return `<div class="skill"><div class="row"><span>${esc(name)}</span><b>${lvl}</b></div>
       <div class="bar"><i class="${cls}" style="width:${Math.min(lvl, 100)}%"></i></div></div>`;
   }).join('') || '<span class="none">keine Skills</span>';
-  return `<h3>${esc(p.name)}</h3><div class="id">Spieler #${p.playerID}</div>
+  const credit = p.imageSource
+    ? ` · <a class="credit" href="${esc(p.imageSource)}" target="_blank" rel="noopener">Bild: Wikipedia</a>` : '';
+  return `<div class="card-head">${avatar(p, 56)}<div>
+      <h3>${esc(p.name)}</h3><div class="id">Spieler #${p.playerID}${credit}</div></div></div>
     <dl>
       <dt>Team</dt><dd>${team ? esc(team.name) : '<span class="none">–</span>'}</dd>
       <dt>Trainer</dt><dd>${coach ? esc(coach.name) : '<span class="none">–</span>'}</dd>
@@ -277,9 +342,13 @@ function bar(label, value) {
 function renderRanking() {
   document.getElementById('title').textContent = LABELS.ranking;
   const maxTotal = Math.max(1, ...stats.players.map(p => p.totalSkill));
-  const players = stats.players.map((p, i) => {
+  const playerById = byId(data.players, 'playerID');
+  // Top 20 reichen fuer die Uebersicht; die volle Liste gibt es unter /stats/players
+  const players = stats.players.slice(0, 20).map((p, i) => {
     const pct = Math.round(p.totalSkill / maxTotal * 100);
-    return `<div class="skill"><div class="row"><span>${i + 1}. ${esc(p.name)} <span class="none">${esc(p.team ?? '')}</span></span>
+    const full = playerById.get(p.playerID) ?? p;
+    return `<div class="skill"><div class="row"><span class="rank-name">${avatar(full, 26)}
+      <span>${i + 1}. ${esc(p.name)} <span class="none">${esc(p.team ?? '')}</span></span></span>
       <b>${p.totalSkill}</b></div><div class="bar"><i style="width:${pct}%"></i></div></div>`;
   }).join('');
   const teams = stats.teams.map(t => `<div class="skill"><div class="row"><b>${esc(t.name)}</b>
@@ -467,10 +536,12 @@ async function ask(question) {
   try {
     const r = await fetch('/agent/stream', {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json', 'Accept': 'text/event-stream' },
+      headers: { 'Content-Type': 'application/json', 'Accept': 'text/event-stream', ...csrfHeaders() },
       body: JSON.stringify({ question, history: chatHistory })
     });
-    if (!r.ok) {
+    if (r.status === 401) {
+      toLogin();
+    } else if (!r.ok) {
       const j = await r.json().catch(() => ({}));
       handlers.error({ error: j.error || 'Fehler ' + r.status });
     } else {

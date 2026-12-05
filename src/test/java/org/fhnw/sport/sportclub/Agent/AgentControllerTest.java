@@ -7,6 +7,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.http.MediaType;
+import org.springframework.security.test.context.support.WithMockUser;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.MvcResult;
@@ -20,6 +21,7 @@ import static org.mockito.ArgumentMatchers.anyList;
 import static org.mockito.ArgumentMatchers.argThat;
 import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.Mockito.when;
+import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.csrf;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.request;
@@ -28,6 +30,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 // AgentService ist gemockt: die Tests rufen nie die echte API auf und brauchen keinen Schluessel
 @SpringBootTest
 @AutoConfigureMockMvc
+@WithMockUser
 class AgentControllerTest {
 
     private static final AgentAnswer ANSWER = new AgentAnswer("Messi.",
@@ -43,7 +46,7 @@ class AgentControllerTest {
     void frageWirdBeantwortet() throws Exception {
         when(agentService.ask(eq("Wer ist der beste Spieler?"), anyList(), any())).thenReturn(ANSWER);
 
-        mvc.perform(post("/agent/ask").contentType(MediaType.APPLICATION_JSON)
+        mvc.perform(post("/agent/ask").with(csrf()).contentType(MediaType.APPLICATION_JSON)
                         .content("{\"question\":\"Wer ist der beste Spieler?\"}"))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.answer").value("Messi."))
@@ -57,7 +60,7 @@ class AgentControllerTest {
                 argThat(h -> h.size() == 1 && h.getFirst().question().equals("Wer ist der Beste?")), any()))
                 .thenReturn(ANSWER);
 
-        mvc.perform(post("/agent/ask").contentType(MediaType.APPLICATION_JSON).content("""
+        mvc.perform(post("/agent/ask").with(csrf()).contentType(MediaType.APPLICATION_JSON).content("""
                         {"question":"Und sein Team?",
                          "history":[{"question":"Wer ist der Beste?","answer":"Messi."}]}"""))
                 .andExpect(status().isOk());
@@ -65,14 +68,14 @@ class AgentControllerTest {
 
     @Test
     void leereFrageWirdMit400Abgelehnt() throws Exception {
-        mvc.perform(post("/agent/ask").contentType(MediaType.APPLICATION_JSON).content("{\"question\":\"  \"}"))
+        mvc.perform(post("/agent/ask").with(csrf()).contentType(MediaType.APPLICATION_JSON).content("{\"question\":\"  \"}"))
                 .andExpect(status().isBadRequest());
     }
 
     @Test
     void zuLangeFrageWirdMit400Abgelehnt() throws Exception {
         String question = "x".repeat(AgentController.MAX_QUESTION_LENGTH + 1);
-        mvc.perform(post("/agent/ask").contentType(MediaType.APPLICATION_JSON)
+        mvc.perform(post("/agent/ask").with(csrf()).contentType(MediaType.APPLICATION_JSON)
                         .content("{\"question\":\"" + question + "\"}"))
                 .andExpect(status().isBadRequest());
     }
@@ -81,14 +84,14 @@ class AgentControllerTest {
     void zuLangerVerlaufWirdMit400Abgelehnt() throws Exception {
         String entry = "{\"question\":\"q\",\"answer\":\"a\"}";
         String history = String.join(",", java.util.Collections.nCopies(AgentController.MAX_HISTORY + 1, entry));
-        mvc.perform(post("/agent/ask").contentType(MediaType.APPLICATION_JSON)
+        mvc.perform(post("/agent/ask").with(csrf()).contentType(MediaType.APPLICATION_JSON)
                         .content("{\"question\":\"Frage\",\"history\":[" + history + "]}"))
                 .andExpect(status().isBadRequest());
     }
 
     @Test
     void unvollstaendigerVerlaufWirdMit400Abgelehnt() throws Exception {
-        mvc.perform(post("/agent/ask").contentType(MediaType.APPLICATION_JSON)
+        mvc.perform(post("/agent/ask").with(csrf()).contentType(MediaType.APPLICATION_JSON)
                         .content("{\"question\":\"Frage\",\"history\":[{\"question\":\"q\"}]}"))
                 .andExpect(status().isBadRequest());
     }
@@ -97,7 +100,7 @@ class AgentControllerTest {
     void fehlerImAgentenFuehrtZu503() throws Exception {
         when(agentService.ask(eq("Frage"), anyList(), any())).thenThrow(new IllegalStateException("kein API-Key"));
 
-        mvc.perform(post("/agent/ask").contentType(MediaType.APPLICATION_JSON).content("{\"question\":\"Frage\"}"))
+        mvc.perform(post("/agent/ask").with(csrf()).contentType(MediaType.APPLICATION_JSON).content("{\"question\":\"Frage\"}"))
                 .andExpect(status().isServiceUnavailable());
     }
 
@@ -121,7 +124,7 @@ class AgentControllerTest {
             return ANSWER;
         });
 
-        MvcResult result = mvc.perform(post("/agent/stream").contentType(MediaType.APPLICATION_JSON)
+        MvcResult result = mvc.perform(post("/agent/stream").with(csrf()).contentType(MediaType.APPLICATION_JSON)
                         .content("{\"question\":\"Wer ist der Beste?\"}"))
                 .andExpect(request().asyncStarted())
                 .andReturn();
@@ -136,7 +139,7 @@ class AgentControllerTest {
     void streamMeldetFehlerAlsEvent() throws Exception {
         when(agentService.ask(eq("Frage"), anyList(), any())).thenThrow(new IllegalStateException("kein API-Key"));
 
-        MvcResult result = mvc.perform(post("/agent/stream").contentType(MediaType.APPLICATION_JSON)
+        MvcResult result = mvc.perform(post("/agent/stream").with(csrf()).contentType(MediaType.APPLICATION_JSON)
                         .content("{\"question\":\"Frage\"}"))
                 .andExpect(request().asyncStarted())
                 .andReturn();
@@ -147,7 +150,7 @@ class AgentControllerTest {
 
     @Test
     void streamLehntLeereFrageMit400Ab() throws Exception {
-        mvc.perform(post("/agent/stream").contentType(MediaType.APPLICATION_JSON).content("{\"question\":\"\"}"))
+        mvc.perform(post("/agent/stream").with(csrf()).contentType(MediaType.APPLICATION_JSON).content("{\"question\":\"\"}"))
                 .andExpect(status().isBadRequest());
     }
 }
