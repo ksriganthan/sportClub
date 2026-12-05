@@ -22,6 +22,12 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.stereotype.Component;
 
+import com.fasterxml.jackson.core.type.TypeReference;
+import com.fasterxml.jackson.databind.ObjectMapper;
+import org.springframework.core.io.ClassPathResource;
+
+import java.io.IOException;
+import java.io.InputStream;
 import java.util.EnumMap;
 import java.util.List;
 import java.util.Map;
@@ -49,6 +55,9 @@ public class LoadDatabase implements CommandLineRunner {
     @Autowired
     private PlayerSkillRepository playerSkillRepository;
 
+    @Autowired
+    private ObjectMapper objectMapper;
+
     @Override
     @Transactional
     public void run(String... args) throws Exception {
@@ -58,6 +67,7 @@ public class LoadDatabase implements CommandLineRunner {
             skills.put(type, skillRepository.save(new Skill(type)));
         }
 
+        Map<String, PlayerImage> images = loadImages();
         int players = 0;
         int ratings = 0;
         for (TeamSeed seed : LaLigaSeeds.TEAMS) {
@@ -70,6 +80,11 @@ public class LoadDatabase implements CommandLineRunner {
 
             for (Seed playerSeed : seed.players()) {
                 Player player = new Player(playerSeed.name());
+                PlayerImage image = images.get(playerSeed.name());
+                if (image != null) {
+                    player.setImageUrl(image.image());
+                    player.setImageSource(image.page());
+                }
                 player.setCurrentTeam(team);
                 team.getPlayers().add(player);
                 player.setCoach(coach);
@@ -81,6 +96,23 @@ public class LoadDatabase implements CommandLineRunner {
             coachRepository.save(coach);
         }
         log.info("Testdaten geladen: {} Teams, {} Spieler, {} Ratings", LaLigaSeeds.TEAMS.size(), players, ratings);
+    }
+
+    /** Eintrag aus data/player-images.json (erzeugt mit tools/fetch-player-images.mjs). */
+    record PlayerImage(String image, String page) {
+    }
+
+    static final String IMAGES_FILE = "data/player-images.json";
+
+    private Map<String, PlayerImage> loadImages() {
+        try (InputStream in = new ClassPathResource(IMAGES_FILE).getInputStream()) {
+            return objectMapper.readValue(in, new TypeReference<Map<String, PlayerImage>>() {
+            });
+        } catch (IOException e) {
+            // Ohne Bilddatei startet die App trotzdem; die UI zeigt dann Initialen
+            log.warn("Spielerbilder nicht geladen ({}): {}", IMAGES_FILE, e.getMessage());
+            return Map.of();
+        }
     }
 
     private int saveSkills(Seed seed, Integer playerId, Map<SkillType, Skill> skills) {

@@ -1,0 +1,830 @@
+{
+ "Marc-André ter Stegen": {
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/97/Marc-Andre_Ter_Stegen_ACCI_FCBARCELONA_Turisme_Catalunya_gira_pretemporada_CATPRESS.jpg/250px-Marc-Andre_Ter_Stegen_ACCI_FCBARCELONA_Turisme_Catalunya_gira_pretemporada_CATPRESS.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "page": "https://en.wikipedia.org/wiki/Marc-Andr%C3%A9_ter_Stegen"
+ },
+ "Claudio Bravo": {
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8e/Claudio_Bravo_Footballteam_of_Chile_-_Spain_vs._Chile%2C_10th_September_2013_%28cropped%29.jpg/250px-Claudio_Bravo_Footballteam_of_Chile_-_Spain_vs._Chile%2C_10th_September_2013_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "page": "https://en.wikipedia.org/wiki/Claudio_Bravo"
+ },
+ "Dani Alves": {
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dd/07_07_2019_Final_da_Copa_Am%C3%A9rica_2019_%2848226649586%29_%28cropped%29.jpg/250px-07_07_2019_Final_da_Copa_Am%C3%A9rica_2019_%2848226649586%29_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "page": "https://en.wikipedia.org/wiki/Dani_Alves"
+ },
+ "Gerard Piqué": {
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f2/Gerard_Piqu%C3%A9_Euro_2012_vs_France_01.jpg/250px-Gerard_Piqu%C3%A9_Euro_2012_vs_France_01.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "page": "https://en.wikipedia.org/wiki/Gerard_Piqu%C3%A9"
+ },
+ "Javier Mascherano": {
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9a/Javier_Mascherano_NE_Revolution_Inter_Miami_7.9.25-040_%28cropped%29.jpg/250px-Javier_Mascherano_NE_Revolution_Inter_Miami_7.9.25-040_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "page": "https://en.wikipedia.org/wiki/Javier_Mascherano"
+ },
+ "Jordi Alba": {
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/52/Jordi_Alba_NE_Revolution_Inter_Miami_7.9.25-047_%28cropped%29.jpg/250px-Jordi_Alba_NE_Revolution_Inter_Miami_7.9.25-047_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "page": "https://en.wikipedia.org/wiki/Jordi_Alba"
+ },
+ "Jérémy Mathieu": {
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b9/J%C3%A9r%C3%A9my_Mathieu_2008-10-04.jpg/250px-J%C3%A9r%C3%A9my_Mathieu_2008-10-04.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "page": "https://en.wikipedia.org/wiki/J%C3%A9r%C3%A9my_Mathieu"
+ },
+ "Marc Bartra": {
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1c/Marc_Bartra%2C_durante_un_encuentro_con_el_Real_Betis_Balompi%C3%A9_%28cropped%29.jpg/250px-Marc_Bartra%2C_durante_un_encuentro_con_el_Real_Betis_Balompi%C3%A9_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "page": "https://en.wikipedia.org/wiki/Marc_Bartra"
+ },
+ "Adriano": {
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/39/DK-Beshiktash_%281%29.jpg/250px-DK-Beshiktash_%281%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "page": "https://en.wikipedia.org/wiki/Adriano_(footballer%2C_born_1984)"
+ },
+ "Sergio Busquets": {
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/40/Sergio_Busquets_NYCFC_Miami_24_Sep_2025-020_%28cropped%29.jpg/250px-Sergio_Busquets_NYCFC_Miami_24_Sep_2025-020_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "page": "https://en.wikipedia.org/wiki/Sergio_Busquets"
+ },
+ "Andrés Iniesta": {
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ac/Andr%C3%A9s_Iniesta_Argentina_v_Spain_19_July_2026-034_%28cropped%29.jpg/250px-Andr%C3%A9s_Iniesta_Argentina_v_Spain_19_July_2026-034_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "page": "https://en.wikipedia.org/wiki/Andr%C3%A9s_Iniesta"
+ },
+ "Ivan Rakitić": {
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f0/Ivan_Rakiti%C4%87_2020_%28cropped%29.jpg/250px-Ivan_Rakiti%C4%87_2020_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "page": "https://en.wikipedia.org/wiki/Ivan_Rakiti%C4%87"
+ },
+ "Xavi Hernández": {
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1f/Xavi%2C_Persepolis_vs._Al_Sadd%2C_20190520_02_%28cropped%29.jpg/250px-Xavi%2C_Persepolis_vs._Al_Sadd%2C_20190520_02_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "page": "https://en.wikipedia.org/wiki/Xavi_(footballer%2C_born_1980)"
+ },
+ "Sergi Roberto": {
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/98/Sergi_Roberto_2019_03_17_1.jpg/250px-Sergi_Roberto_2019_03_17_1.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "page": "https://en.wikipedia.org/wiki/Sergi_Roberto"
+ },
+ "Rafinha": {
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7d/Brasil_conquista_primeiro_ouro_ol%C3%ADmpico_nos_penaltis_1039259-20082016-_mg_4209_%28cropped%29.jpg/250px-Brasil_conquista_primeiro_ouro_ol%C3%ADmpico_nos_penaltis_1039259-20082016-_mg_4209_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "page": "https://en.wikipedia.org/wiki/Rafinha_(footballer%2C_born_February_1993)"
+ },
+ "Pedro Rodríguez": {
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/30/Bar%C3%A7a_-_Napoli_-_20140806_-_Pedro_Rodriguez_%28cropped%29.jpg/250px-Bar%C3%A7a_-_Napoli_-_20140806_-_Pedro_Rodriguez_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "page": "https://en.wikipedia.org/wiki/Pedro_(footballer%2C_born_1987)"
+ },
+ "Munir El Haddadi": {
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/46/Munir_El_Haddadi_-_31_Oct_2025.jpg/250px-Munir_El_Haddadi_-_31_Oct_2025.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "page": "https://en.wikipedia.org/wiki/Munir_El_Haddadi"
+ },
+ "Lionel Messi": {
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c8/Leo_Messi_Argentina_v_Egypt_7_July_2026-1.jpg/250px-Leo_Messi_Argentina_v_Egypt_7_July_2026-1.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "page": "https://en.wikipedia.org/wiki/Lionel_Messi"
+ },
+ "Neymar": {
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c0/Neymar_Junior_Brazil_V_Morocco_13_June_2026-40.jpg/250px-Neymar_Junior_Brazil_V_Morocco_13_June_2026-40.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "page": "https://en.wikipedia.org/wiki/Neymar"
+ },
+ "Luis Suárez": {
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f7/Luis_Su%C3%A1rez_2026_%28cropped%29.jpg/250px-Luis_Su%C3%A1rez_2026_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "page": "https://en.wikipedia.org/wiki/Luis_Su%C3%A1rez_(Uruguayan_footballer)"
+ },
+ "Iker Casillas": {
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c8/Iker-Casillas-SportsTrade-2021-cropped.jpg/250px-Iker-Casillas-SportsTrade-2021-cropped.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "page": "https://en.wikipedia.org/wiki/Iker_Casillas"
+ },
+ "Keylor Navas": {
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dc/Keylor_Navas_2018_%28cropped%29.jpg/250px-Keylor_Navas_2018_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "page": "https://en.wikipedia.org/wiki/Keylor_Navas"
+ },
+ "Dani Carvajal": {
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b6/UEFA_EURO_qualifiers_Sweden_vs_Spain_20191015_Dani_Carvajal_10_%28cropped%29.jpg/250px-UEFA_EURO_qualifiers_Sweden_vs_Spain_20191015_Dani_Carvajal_10_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "page": "https://en.wikipedia.org/wiki/Dani_Carvajal"
+ },
+ "Sergio Ramos": {
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4b/Sergio_Ramos_Interview_2021_%28cropped%29.jpg/250px-Sergio_Ramos_Interview_2021_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "page": "https://en.wikipedia.org/wiki/Sergio_Ramos"
+ },
+ "Pepe": {
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/55/Pepe_2018.jpg/250px-Pepe_2018.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "page": "https://en.wikipedia.org/wiki/Pepe_(footballer%2C_born_February_1983)"
+ },
+ "Raphaël Varane": {
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0a/Liver-RM_%288%29_%28Varane%29.jpg/250px-Liver-RM_%288%29_%28Varane%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "page": "https://en.wikipedia.org/wiki/Rapha%C3%ABl_Varane"
+ },
+ "Marcelo": {
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c6/Marcelo_Vieira_in_2022.jpg/250px-Marcelo_Vieira_in_2022.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "page": "https://en.wikipedia.org/wiki/Marcelo_(footballer%2C_born_1988)"
+ },
+ "Fábio Coentrão": {
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/73/4F%C3%A1bio_Coentr%C3%A3o.jpg/250px-4F%C3%A1bio_Coentr%C3%A3o.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "page": "https://en.wikipedia.org/wiki/F%C3%A1bio_Coentr%C3%A3o"
+ },
+ "Álvaro Arbeloa": {
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/eb/%C3%81lvaro_Arbeloa_%2850121545757%29_%28cropped%29.jpg/250px-%C3%81lvaro_Arbeloa_%2850121545757%29_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "page": "https://en.wikipedia.org/wiki/%C3%81lvaro_Arbeloa"
+ },
+ "Nacho Fernández": {
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5c/Nacho_Fern%C3%A1ndez_-_Ofrenda_de_la_Liga_y_la_Champions-56-L.Mill%C3%A1n_%2852109788795%29_%28cropped%29.jpg/250px-Nacho_Fern%C3%A1ndez_-_Ofrenda_de_la_Liga_y_la_Champions-56-L.Mill%C3%A1n_%2852109788795%29_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "page": "https://en.wikipedia.org/wiki/Nacho_(footballer%2C_born_1990)"
+ },
+ "Toni Kroos": {
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/64/Toni_Kroos_Real_Madrid_2021.jpg/250px-Toni_Kroos_Real_Madrid_2021.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "page": "https://en.wikipedia.org/wiki/Toni_Kroos"
+ },
+ "Luka Modrić": {
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/80/Luka_Modric_Croatia_v_Portugal_2_July_2026-055.jpg/250px-Luka_Modric_Croatia_v_Portugal_2_July_2026-055.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "page": "https://en.wikipedia.org/wiki/Luka_Modri%C4%87"
+ },
+ "Sami Khedira": {
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e7/Sami_Khedira_-_Juventus_%28cropped%29.jpg/250px-Sami_Khedira_-_Juventus_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "page": "https://en.wikipedia.org/wiki/Sami_Khedira"
+ },
+ "Asier Illarramendi": {
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a0/Asier_Illaramendi_-_Real_Sociedad_2016-17_%28cropped%29.jpg/250px-Asier_Illaramendi_-_Real_Sociedad_2016-17_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "page": "https://en.wikipedia.org/wiki/Asier_Illarramendi"
+ },
+ "Isco": {
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/32/Liver-RM_%285%29_%28cropped%29.jpg/250px-Liver-RM_%285%29_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "page": "https://en.wikipedia.org/wiki/Isco"
+ },
+ "James Rodríguez": {
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/04/Argentina_-_Colombia_2022_%2828%29_%28cropped_2%29.jpg/250px-Argentina_-_Colombia_2022_%2828%29_%28cropped_2%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "page": "https://en.wikipedia.org/wiki/James_Rodr%C3%ADguez"
+ },
+ "Gareth Bale": {
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1e/2022_FIFA_World_Cup_United_States_1%E2%80%931_Wales_-_%2832%29_%28cropped%29.jpg/250px-2022_FIFA_World_Cup_United_States_1%E2%80%931_Wales_-_%2832%29_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "page": "https://en.wikipedia.org/wiki/Gareth_Bale"
+ },
+ "Karim Benzema": {
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e7/Karim_Benzema_vs._FC_Schalke_04_%2816647992937%29.jpg/250px-Karim_Benzema_vs._FC_Schalke_04_%2816647992937%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "page": "https://en.wikipedia.org/wiki/Karim_Benzema"
+ },
+ "Javier Hernández": {
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fb/Javier_Hern%C3%A1ndez_Paley_Center_Fox_Sports_Soccer-12.jpg/250px-Javier_Hern%C3%A1ndez_Paley_Center_Fox_Sports_Soccer-12.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "page": "https://en.wikipedia.org/wiki/Javier_Hern%C3%A1ndez"
+ },
+ "Jesé Rodríguez": {
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/32/2019-07-17_SG_Dynamo_Dresden_vs._Paris_Saint-Germain_by_Sandro_Halank%E2%80%93018.jpg/250px-2019-07-17_SG_Dynamo_Dresden_vs._Paris_Saint-Germain_by_Sandro_Halank%E2%80%93018.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "page": "https://en.wikipedia.org/wiki/Jes%C3%A9"
+ },
+ "Cristiano Ronaldo": {
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/26/Cristiano_Ronaldo_Croatia_v_Portugal_2_July_2026-075_%28cropped%29.jpg/250px-Cristiano_Ronaldo_Croatia_v_Portugal_2_July_2026-075_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "page": "https://en.wikipedia.org/wiki/Cristiano_Ronaldo"
+ },
+ "Jan Oblak": {
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a1/Jan_Oblak_2019.jpg/250px-Jan_Oblak_2019.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "page": "https://en.wikipedia.org/wiki/Jan_Oblak"
+ },
+ "Juanfran": {
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ed/Loko-AM2018_tren_%2814%29.jpg/250px-Loko-AM2018_tren_%2814%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "page": "https://en.wikipedia.org/wiki/Juanfran_(footballer%2C_born_1985)"
+ },
+ "Diego Godín": {
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c6/Diego_God%C3%ADn_2018_%28cropped%29.jpg/250px-Diego_God%C3%ADn_2018_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "page": "https://en.wikipedia.org/wiki/Diego_God%C3%ADn"
+ },
+ "João Miranda": {
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/66/20180610_FIFA_Friendly_Match_Austria_vs._Brazil_Miranda_850_1585.jpg/250px-20180610_FIFA_Friendly_Match_Austria_vs._Brazil_Miranda_850_1585.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "page": "https://en.wikipedia.org/wiki/Miranda_(footballer%2C_born_1984)"
+ },
+ "Guilherme Siqueira": {
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8f/Guilherme_Siqueira.jpg/250px-Guilherme_Siqueira.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "page": "https://en.wikipedia.org/wiki/Guilherme_Siqueira"
+ },
+ "Gabi": {
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f2/Loko-AM2018_tren_%2813%29.jpg/250px-Loko-AM2018_tren_%2813%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "page": "https://en.wikipedia.org/wiki/Gabi_(footballer%2C_born_1983)"
+ },
+ "Tiago": {
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e5/Tiago_Mendes_-_01.jpg/250px-Tiago_Mendes_-_01.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "page": "https://en.wikipedia.org/wiki/Tiago_Mendes"
+ },
+ "Koke": {
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/17/Koke_2019.jpg/250px-Koke_2019.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "page": "https://en.wikipedia.org/wiki/Koke_(footballer%2C_born_1992)"
+ },
+ "Arda Turan": {
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/78/%D0%90%D1%80%D0%B4%D0%B0_%D0%A2%D1%83%D1%80%D0%B0%D0%BD_%28cropped%29.webp/250px-%D0%90%D1%80%D0%B4%D0%B0_%D0%A2%D1%83%D1%80%D0%B0%D0%BD_%28cropped%29.webp?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "page": "https://en.wikipedia.org/wiki/Arda_Turan"
+ },
+ "Antoine Griezmann": {
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6e/FRA-ARG_%2810%29_%28cropped%29.jpg/250px-FRA-ARG_%2810%29_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "page": "https://en.wikipedia.org/wiki/Antoine_Griezmann"
+ },
+ "Mario Mandžukić": {
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/47/Mario_Mand%C5%BEuki%C4%87_in_2018.jpg/250px-Mario_Mand%C5%BEuki%C4%87_in_2018.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "page": "https://en.wikipedia.org/wiki/Mario_Mand%C5%BEuki%C4%87"
+ },
+ "Diego Alves": {
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bd/DiegoAlvesFlamengo.jpg/250px-DiegoAlvesFlamengo.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "page": "https://en.wikipedia.org/wiki/Diego_Alves"
+ },
+ "Antonio Barragán": {
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/90/Antonio_Barrag%C3%A1n.jpg/250px-Antonio_Barrag%C3%A1n.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "page": "https://en.wikipedia.org/wiki/Antonio_Barrag%C3%A1n"
+ },
+ "Nicolás Otamendi": {
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/83/Nicolas_Otamendi_Argentina_v_Spain_19_July_2026-059_%28cropped%29.jpg/250px-Nicolas_Otamendi_Argentina_v_Spain_19_July_2026-059_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "page": "https://en.wikipedia.org/wiki/Nicol%C3%A1s_Otamendi"
+ },
+ "Shkodran Mustafi": {
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e9/1_Shkodran_Mustafi_2018_%28cropped%29.jpg/250px-1_Shkodran_Mustafi_2018_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "page": "https://en.wikipedia.org/wiki/Shkodran_Mustafi"
+ },
+ "José Luis Gayà": {
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6c/Real_Valladolid-Valencia_CF%2C_2019-05-18_%2831%29_%28better_cropped%29.jpg/250px-Real_Valladolid-Valencia_CF%2C_2019-05-18_%2831%29_%28better_cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "page": "https://en.wikipedia.org/wiki/Jos%C3%A9_Gay%C3%A0"
+ },
+ "Dani Parejo": {
+  "image": "https://upload.wikimedia.org/wikipedia/commons/5/56/Real_Valladolid-Valencia_CF%2C_2019-05-18_%2819%29_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+  "page": "https://en.wikipedia.org/wiki/Dani_Parejo"
+ },
+ "André Gomes": {
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c2/Andre_Gomes_NYCFC_v_Columbus_10_May_2026-65_%28cropped%29.jpg/250px-Andre_Gomes_NYCFC_v_Columbus_10_May_2026-65_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "page": "https://en.wikipedia.org/wiki/Andr%C3%A9_Gomes"
+ },
+ "Sofiane Feghouli": {
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c1/Alg%C3%A9rie_-_Arm%C3%A9nie_-_20140531_-_Sofiane_Feghouli.jpg/250px-Alg%C3%A9rie_-_Arm%C3%A9nie_-_20140531_-_Sofiane_Feghouli.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "page": "https://en.wikipedia.org/wiki/Sofiane_Feghouli"
+ },
+ "Pablo Piatti": {
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1e/Pablo_Piatti_2020.png/250px-Pablo_Piatti_2020.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "page": "https://en.wikipedia.org/wiki/Pablo_Piatti"
+ },
+ "Rodrigo Moreno": {
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b2/Rodrigo_2018_2.jpg/250px-Rodrigo_2018_2.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "page": "https://en.wikipedia.org/wiki/Rodrigo_(footballer%2C_born_1991)"
+ },
+ "Paco Alcácer": {
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fa/Ukr-Spain2015_%2812%29_-_%D0%BA%D0%BE%D0%BF%D0%B8%D1%8F.jpg/250px-Ukr-Spain2015_%2812%29_-_%D0%BA%D0%BE%D0%BF%D0%B8%D1%8F.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "page": "https://en.wikipedia.org/wiki/Paco_Alc%C3%A1cer"
+ },
+ "Beto": {
+  "image": "https://upload.wikimedia.org/wikipedia/commons/b/b6/Mex-por-109_%281cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+  "page": "https://en.wikipedia.org/wiki/Beto_(footballer%2C_born_1982)"
+ },
+ "Aleix Vidal": {
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/93/2015_UEFA_Super_Cup_40.jpg/250px-2015_UEFA_Super_Cup_40.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "page": "https://en.wikipedia.org/wiki/Aleix_Vidal"
+ },
+ "Daniel Carriço": {
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/68/Zenit-Sevilla_%2812%29.jpg/250px-Zenit-Sevilla_%2812%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "page": "https://en.wikipedia.org/wiki/Daniel_Carri%C3%A7o"
+ },
+ "Nicolás Pareja": {
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/48/Nicol%C3%A1s_Pareja_637.jpg/250px-Nicol%C3%A1s_Pareja_637.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "page": "https://en.wikipedia.org/wiki/Nicol%C3%A1s_Pareja"
+ },
+ "Benoît Trémoulinas": {
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/35/Beno%C3%AEt_Tr%C3%A9moulinas2013.jpg/250px-Beno%C3%AEt_Tr%C3%A9moulinas2013.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "page": "https://en.wikipedia.org/wiki/Beno%C3%AEt_Tr%C3%A9moulinas"
+ },
+ "Grzegorz Krychowiak": {
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a0/Grzegorz_Krychowiak_2021_%28cropped2%29.jpg/250px-Grzegorz_Krychowiak_2021_%28cropped2%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "page": "https://en.wikipedia.org/wiki/Grzegorz_Krychowiak"
+ },
+ "Vicente Iborra": {
+  "image": "https://upload.wikimedia.org/wikipedia/commons/f/f1/Vicent_Iborra.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+  "page": "https://en.wikipedia.org/wiki/Vicente_Iborra"
+ },
+ "Éver Banega": {
+  "image": "https://upload.wikimedia.org/wikipedia/commons/9/9f/FRA-ARG_%281%29_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+  "page": "https://en.wikipedia.org/wiki/%C3%89ver_Banega"
+ },
+ "Vitolo": {
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2a/V%C3%ADctor_Vitolo.jpg/250px-V%C3%ADctor_Vitolo.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "page": "https://en.wikipedia.org/wiki/Vitolo_(footballer%2C_born_1989)"
+ },
+ "Denis Suárez": {
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/88/RS_-_VCF_DSC02215_%2823527281519%29_%28cropped%29.jpg/250px-RS_-_VCF_DSC02215_%2823527281519%29_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "page": "https://en.wikipedia.org/wiki/Denis_Su%C3%A1rez"
+ },
+ "Carlos Bacca": {
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a9/FWC_2018_-_Round_of_16_-_COL_v_ENG_-_Photo_125.jpg/250px-FWC_2018_-_Round_of_16_-_COL_v_ENG_-_Photo_125.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "page": "https://en.wikipedia.org/wiki/Carlos_Bacca"
+ },
+ "Mario Gaspar": {
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/85/SM-Villareal_%2814%29.jpg/250px-SM-Villareal_%2814%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "page": "https://en.wikipedia.org/wiki/Mario_Gaspar"
+ },
+ "Gabriel Paulista": {
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/26/Gabriel_Paulista_20240803.jpg/250px-Gabriel_Paulista_20240803.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "page": "https://en.wikipedia.org/wiki/Gabriel_Paulista"
+ },
+ "Mateo Musacchio": {
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/12/Musacchio_Vila-real.jpg/250px-Musacchio_Vila-real.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "page": "https://en.wikipedia.org/wiki/Mateo_Musacchio"
+ },
+ "Jaume Costa": {
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0c/UEFA_Euro_League_FC_Salzburg_gegen_Villarreal_15_%28cropped%29.JPG/250px-UEFA_Euro_League_FC_Salzburg_gegen_Villarreal_15_%28cropped%29.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "page": "https://en.wikipedia.org/wiki/Jaume_Costa"
+ },
+ "Bruno Soriano": {
+  "image": "https://upload.wikimedia.org/wikipedia/commons/7/7a/RS_-_VCF_DSC02045_%2823599469050%29_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+  "page": "https://en.wikipedia.org/wiki/Bruno_Soriano"
+ },
+ "Manu Trigueros": {
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/58/Manchester_United_v_Villarreal_CF%2C_29_September_2021_%2813%29_%28cropped%29.jpg/250px-Manchester_United_v_Villarreal_CF%2C_29_September_2021_%2813%29_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "page": "https://en.wikipedia.org/wiki/Manu_Trigueros"
+ },
+ "Moi Gómez": {
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4e/Moi_G%C3%B3mez.jpg/250px-Moi_G%C3%B3mez.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "page": "https://en.wikipedia.org/wiki/Moi_G%C3%B3mez"
+ },
+ "Luciano Vietto": {
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/27/Luciano_Vietto_cropped.JPG/250px-Luciano_Vietto_cropped.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "page": "https://en.wikipedia.org/wiki/Luciano_Vietto"
+ },
+ "Giovani dos Santos": {
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b4/Giovanni_Dos_Santos_2017-05-21_%2834779601946%29_%28cropped%29.jpg/250px-Giovanni_Dos_Santos_2017-05-21_%2834779601946%29_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "page": "https://en.wikipedia.org/wiki/Giovani_dos_Santos"
+ },
+ "Gorka Iraizoz": {
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/ff/Gorkairaizoz.jpg/250px-Gorkairaizoz.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "page": "https://en.wikipedia.org/wiki/Gorka_Iraizoz"
+ },
+ "Óscar de Marcos": {
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/78/SM-AB_2018_%2811%29.jpg/250px-SM-AB_2018_%2811%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "page": "https://en.wikipedia.org/wiki/%C3%93scar_de_Marcos"
+ },
+ "Aymeric Laporte": {
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d5/Aymeric_Laporte_Argentina_v_Spain_19_July_2026-067_%28cropped%29.jpg/250px-Aymeric_Laporte_Argentina_v_Spain_19_July_2026-067_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "page": "https://en.wikipedia.org/wiki/Aymeric_Laporte"
+ },
+ "Carlos Gurpegui": {
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f3/Carlos_Gurpegui_2014.jpg/250px-Carlos_Gurpegui_2014.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "page": "https://en.wikipedia.org/wiki/Carlos_Gurpegui"
+ },
+ "Mikel Balenziaga": {
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d0/Balenziaga_%28cropped%29.jpg/250px-Balenziaga_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "page": "https://en.wikipedia.org/wiki/Mikel_Balenziaga"
+ },
+ "Ander Iturraspe": {
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d5/Ander_Iturraspe_2015.jpg/250px-Ander_Iturraspe_2015.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "page": "https://en.wikipedia.org/wiki/Ander_Iturraspe"
+ },
+ "Mikel Rico": {
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d3/SM-AB_2018_%281%29_%28Rico%29.jpg/250px-SM-AB_2018_%281%29_%28Rico%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "page": "https://en.wikipedia.org/wiki/Mikel_Rico"
+ },
+ "Beñat Etxebarria": {
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1c/%D0%A2%D1%80%D0%B5%D0%BD%D0%B8%D1%80%D0%BE%D0%B2%D0%BA%D0%B0_%D0%90%D1%82%D0%BB%D0%B5%D1%82%D0%B8%D0%BA%D0%B0_%285%29.jpg/250px-%D0%A2%D1%80%D0%B5%D0%BD%D0%B8%D1%80%D0%BE%D0%B2%D0%BA%D0%B0_%D0%90%D1%82%D0%BB%D0%B5%D1%82%D0%B8%D0%BA%D0%B0_%285%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "page": "https://en.wikipedia.org/wiki/Be%C3%B1at_Etxebarria"
+ },
+ "Markel Susaeta": {
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ea/SM-AB_2018_%285%29.jpg/250px-SM-AB_2018_%285%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "page": "https://en.wikipedia.org/wiki/Markel_Susaeta"
+ },
+ "Iker Muniain": {
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ec/Iker_Muniain_%2815961406985%29.jpg/250px-Iker_Muniain_%2815961406985%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "page": "https://en.wikipedia.org/wiki/Iker_Muniain"
+ },
+ "Aritz Aduriz": {
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/97/SM-AB_2018_%287%29_%28Aduriz%29.jpg/250px-SM-AB_2018_%287%29_%28Aduriz%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "page": "https://en.wikipedia.org/wiki/Aritz_Aduriz"
+ },
+ "Sergio Álvarez": {
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c1/XXIII_Memorial_Quinocho_%28RC_Celta_vs_Mainz_05%29_-_06_%28cropped%29.jpg/250px-XXIII_Memorial_Quinocho_%28RC_Celta_vs_Mainz_05%29_-_06_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "page": "https://en.wikipedia.org/wiki/Sergio_%C3%81lvarez_(footballer%2C_born_1986)"
+ },
+ "Hugo Mallo": {
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a1/XXIII_Memorial_Quinocho_%28RC_Celta_vs_Mainz_05%29_-_28_%28cropped%29.jpg/250px-XXIII_Memorial_Quinocho_%28RC_Celta_vs_Mainz_05%29_-_28_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "page": "https://en.wikipedia.org/wiki/Hugo_Mallo"
+ },
+ "Gustavo Cabral": {
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/12/Gustavo_Cabral_2015_%28cropped%29.JPG/250px-Gustavo_Cabral_2015_%28cropped%29.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "page": "https://en.wikipedia.org/wiki/Gustavo_Cabral"
+ },
+ "Sergi Gómez": {
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5b/Sergi_G%C3%B3mez_-_RC_Celta_de_Vigo_-_WMES_01_%28cropped%29.jpg/250px-Sergi_G%C3%B3mez_-_RC_Celta_de_Vigo_-_WMES_01_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "page": "https://en.wikipedia.org/wiki/Sergi_G%C3%B3mez"
+ },
+ "Jonny Castro": {
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bc/Partido_Galicia_-_Panam%C3%A1_en_Bala%C3%ADdos_22_%28cropped%29.jpg/250px-Partido_Galicia_-_Panam%C3%A1_en_Bala%C3%ADdos_22_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "page": "https://en.wikipedia.org/wiki/Jonny_Otto"
+ },
+ "Augusto Fernández": {
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c7/Augusto_Fernandez.JPG/250px-Augusto_Fernandez.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "page": "https://en.wikipedia.org/wiki/Augusto_Fern%C3%A1ndez"
+ },
+ "Michael Krohn-Dehli": {
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e9/Krohn-Dehli.JPG/250px-Krohn-Dehli.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "page": "https://en.wikipedia.org/wiki/Michael_Krohn-Dehli"
+ },
+ "Pablo Hernández": {
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d1/Chile_VS._Australia_%281%29_%28cropped%29_%28cropped%29.jpg/250px-Chile_VS._Australia_%281%29_%28cropped%29_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "page": "https://en.wikipedia.org/wiki/Pablo_Hern%C3%A1ndez_(footballer%2C_born_1986)"
+ },
+ "Nolito": {
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/80/Nolito.JPG/250px-Nolito.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "page": "https://en.wikipedia.org/wiki/Nolito"
+ },
+ "Joaquín Larrivey": {
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/61/Joaqu%C3%ADn_Larrivey.jpg/250px-Joaqu%C3%ADn_Larrivey.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "page": "https://en.wikipedia.org/wiki/Joaqu%C3%ADn_Larrivey"
+ },
+ "Carlos Kameni": {
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a6/Idriss_Carlos_Kameni_2009_%28cropped%29.jpg/250px-Idriss_Carlos_Kameni_2009_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "page": "https://en.wikipedia.org/wiki/Carlos_Kameni"
+ },
+ "Roberto Rosales": {
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/62/USAvVEN_2019-06-09_-_Roberto_Rosales_%2851171394530%29_%28cropped%29.jpg/250px-USAvVEN_2019-06-09_-_Roberto_Rosales_%2851171394530%29_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "page": "https://en.wikipedia.org/wiki/Roberto_Rosales"
+ },
+ "Marcos Angeleri": {
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/be/Marcos_Angeleri.jpg/250px-Marcos_Angeleri.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "page": "https://en.wikipedia.org/wiki/Marcos_Angeleri"
+ },
+ "Weligton": {
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9e/Weligton_Robson_de_Oliveira.jpg/250px-Weligton_Robson_de_Oliveira.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "page": "https://en.wikipedia.org/wiki/Weligton"
+ },
+ "Vitorino Antunes": {
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/96/DK-Chel15_%284%29.jpg/250px-DK-Chel15_%284%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "page": "https://en.wikipedia.org/wiki/Vitorino_Antunes"
+ },
+ "Ignacio Camacho": {
+  "image": "https://upload.wikimedia.org/wikipedia/commons/9/9f/Zenit-Malaga_2012_%281%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+  "page": "https://en.wikipedia.org/wiki/Ignacio_Camacho"
+ },
+ "José Luis Recio": {
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/88/Recio_2015.jpg/250px-Recio_2015.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "page": "https://en.wikipedia.org/wiki/Recio_(footballer)"
+ },
+ "Sergi Darder": {
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d9/BHA_5_v_Espanyol_1_pre_season_30_07_2022_38_%28cropped%29.jpg/250px-BHA_5_v_Espanyol_1_pre_season_30_07_2022_38_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "page": "https://en.wikipedia.org/wiki/Sergi_Darder"
+ },
+ "Samu Castillejo": {
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f4/Samu_Castillejo_in_Milanello_2020_%28cropped%29.jpg/250px-Samu_Castillejo_in_Milanello_2020_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "page": "https://en.wikipedia.org/wiki/Samu_Castillejo"
+ },
+ "Nordin Amrabat": {
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2d/Nordin_Amrabat_%28cropped%29.jpg/250px-Nordin_Amrabat_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "page": "https://en.wikipedia.org/wiki/Nordin_Amrabat"
+ },
+ "Juanmi": {
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4c/Real_Sociedad_-_Red_Bull_Salzburgo_121_%2838496627030%29_%28cropped%29.jpg/250px-Real_Sociedad_-_Red_Bull_Salzburgo_121_%2838496627030%29_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "page": "https://en.wikipedia.org/wiki/Juanmi_(footballer%2C_born_1993)"
+ },
+ "Kiko Casilla": {
+  "image": "https://upload.wikimedia.org/wikipedia/commons/f/f7/Kiko_Casilla_2015_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+  "page": "https://en.wikipedia.org/wiki/Kiko_Casilla"
+ },
+ "Javi López": {
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d0/130911_Javi_L%C3%B3pez.JPG/250px-130911_Javi_L%C3%B3pez.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "page": "https://en.wikipedia.org/wiki/Javi_L%C3%B3pez_(footballer%2C_born_1986)"
+ },
+ "Héctor Moreno": {
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2a/Mex-Kor_%282%29.jpg/250px-Mex-Kor_%282%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "page": "https://en.wikipedia.org/wiki/H%C3%A9ctor_Moreno"
+ },
+ "Diego Colotto": {
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b6/130911_Diego_Colotto.jpg/250px-130911_Diego_Colotto.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "page": "https://en.wikipedia.org/wiki/Diego_Colotto"
+ },
+ "Rubén Duarte": {
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/93/Inter_Miami_CF_3-1_UNAM_%286_August_2025%29_28_%28cropped%29.jpg/250px-Inter_Miami_CF_3-1_UNAM_%286_August_2025%29_28_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "page": "https://en.wikipedia.org/wiki/Rub%C3%A9n_Duarte"
+ },
+ "Víctor Sánchez": {
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a9/V%C3%ADctor_S%C3%A1nchez_2019.jpg/250px-V%C3%ADctor_S%C3%A1nchez_2019.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "page": "https://en.wikipedia.org/wiki/V%C3%ADctor_S%C3%A1nchez_(footballer%2C_born_1987)"
+ },
+ "José Cañas": {
+  "image": "https://upload.wikimedia.org/wikipedia/commons/f/fc/Paok-spartak_%2816%29_canas%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+  "page": "https://en.wikipedia.org/wiki/Jos%C3%A9_Ca%C3%B1as"
+ },
+ "Lucas Vázquez": {
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/ba/Lucas-V%C3%A1zquez-2025-2.jpg/250px-Lucas-V%C3%A1zquez-2025-2.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "page": "https://en.wikipedia.org/wiki/Lucas_V%C3%A1zquez"
+ },
+ "Salva Sevilla": {
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ec/Salva_sevilla.jpg/250px-Salva_sevilla.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "page": "https://en.wikipedia.org/wiki/Salva_Sevilla"
+ },
+ "Sergio García": {
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/88/Sergio_Garc%C3%ADa_de_la_Fuente.jpg/250px-Sergio_Garc%C3%ADa_de_la_Fuente.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "page": "https://en.wikipedia.org/wiki/Sergio_Garc%C3%ADa_(footballer%2C_born_1983)"
+ },
+ "Felipe Caicedo": {
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ed/Felipe_Caicedo_2015.jpg/250px-Felipe_Caicedo_2015.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "page": "https://en.wikipedia.org/wiki/Felipe_Caicedo"
+ },
+ "Cristian Álvarez": {
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/93/CristianAlvarez.JPG/250px-CristianAlvarez.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "page": "https://en.wikipedia.org/wiki/Cristian_%C3%81lvarez_(footballer%2C_born_1985)"
+ },
+ "Abdoulaye Ba": {
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/22/OM_-_FC_Porto_-_Valais_Cup_2013_-_Abdoulaye_Ba.jpg/250px-OM_-_FC_Porto_-_Valais_Cup_2013_-_Abdoulaye_Ba.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "page": "https://en.wikipedia.org/wiki/Abdoulaye_Ba"
+ },
+ "Zé Castro": {
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8f/Zecastro.JPG/250px-Zecastro.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "page": "https://en.wikipedia.org/wiki/Z%C3%A9_Castro"
+ },
+ "Roberto Trashorras": {
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/58/Roberto_Trashorras_Gayoso.jpg/250px-Roberto_Trashorras_Gayoso.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "page": "https://en.wikipedia.org/wiki/Roberto_Trashorras"
+ },
+ "Gaël Kakuta": {
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4a/Entra%C3%AEnement_du_RC_Lens_-_15_juillet_2020_24.jpg/250px-Entra%C3%AEnement_du_RC_Lens_-_15_juillet_2020_24.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "page": "https://en.wikipedia.org/wiki/Ga%C3%ABl_Kakuta"
+ },
+ "Leo Baptistão": {
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6b/L%C3%A9o_Baptist%C3%A3o_-_01.jpg/250px-L%C3%A9o_Baptist%C3%A3o_-_01.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "page": "https://en.wikipedia.org/wiki/L%C3%A9o_Baptist%C3%A3o"
+ },
+ "Manucho": {
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/02/Manucho.jpg/250px-Manucho.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "page": "https://en.wikipedia.org/wiki/Manucho"
+ },
+ "Gerónimo Rulli": {
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cf/Geronimo_Rulli_Argentina_v_Spain_19_July_2026-267_%28cropped%29.jpg/250px-Geronimo_Rulli_Argentina_v_Spain_19_July_2026-267_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "page": "https://en.wikipedia.org/wiki/Ger%C3%B3nimo_Rulli"
+ },
+ "Iñigo Martínez": {
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/23/UEFA_EURO_qualifiers_Sweden_vs_Spain_20191015_Inigo_Martinez_%28cropped%29.jpg/250px-UEFA_EURO_qualifiers_Sweden_vs_Spain_20191015_Inigo_Martinez_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "page": "https://en.wikipedia.org/wiki/I%C3%B1igo_Mart%C3%ADnez"
+ },
+ "Yuri Berchiche": {
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8f/Krasnodar-Real_Sosiedad_%2810%29.jpg/250px-Krasnodar-Real_Sosiedad_%2810%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "page": "https://en.wikipedia.org/wiki/Yuri_Berchiche"
+ },
+ "Markel Bergara": {
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b7/Krasnodar-Real_Sosiedad_%2818%29.jpg/250px-Krasnodar-Real_Sosiedad_%2818%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "page": "https://en.wikipedia.org/wiki/Markel_Bergara"
+ },
+ "Xabi Prieto": {
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fe/Real_Sociedad_-_Red_Bull_Salzburgo_26_%2839594403074%29_%28cropped%29.jpg/250px-Real_Sociedad_-_Red_Bull_Salzburgo_26_%2839594403074%29_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "page": "https://en.wikipedia.org/wiki/Xabi_Prieto"
+ },
+ "Esteban Granero": {
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/23/Esteban_Granero_-_Real_Sociedad_2016-17.jpg/250px-Esteban_Granero_-_Real_Sociedad_2016-17.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "page": "https://en.wikipedia.org/wiki/Esteban_Granero"
+ },
+ "Sergio Canales": {
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7f/Real_Sociedad_-_Red_Bull_Salzburgo_52_%2839408621605%29_%28cropped%29_2.jpg/250px-Real_Sociedad_-_Red_Bull_Salzburgo_52_%2839408621605%29_%28cropped%29_2.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "page": "https://en.wikipedia.org/wiki/Sergio_Canales"
+ },
+ "Carlos Vela": {
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6d/Mex-Kor_%2821%29_%28cropped%29.jpg/250px-Mex-Kor_%2821%29_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "page": "https://en.wikipedia.org/wiki/Carlos_Vela"
+ },
+ "Imanol Agirretxe": {
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6d/FUTBOLISTAS_LA_VIDA_FUERA_DEL_FUTBOL-KORNER_2020_%2849546559938%29_%28cropped%29.jpg/250px-FUTBOLISTAS_LA_VIDA_FUERA_DEL_FUTBOL-KORNER_2020_%2849546559938%29_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "page": "https://en.wikipedia.org/wiki/Imanol_Agirretxe"
+ },
+ "Przemysław Tytoń": {
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ee/Przemyslaw_tyton.jpg/250px-Przemyslaw_tyton.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "page": "https://en.wikipedia.org/wiki/Przemys%C5%82aw_Tyto%C5%84"
+ },
+ "Damián Suárez": {
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f7/Dami%C3%A1n_Su%C3%A1rez_2022.jpg/250px-Dami%C3%A1n_Su%C3%A1rez_2022.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "page": "https://en.wikipedia.org/wiki/Dami%C3%A1n_Su%C3%A1rez"
+ },
+ "David Lombán": {
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/23/David_Lomb%C3%A1n.jpg/250px-David_Lomb%C3%A1n.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "page": "https://en.wikipedia.org/wiki/David_Lomb%C3%A1n"
+ },
+ "Carles Gil": {
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e5/Carles_Gil_New_England_v_Orlando_19_September_2026-103.jpg/250px-Carles_Gil_New_England_v_Orlando_19_September_2026-103.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "page": "https://en.wikipedia.org/wiki/Carles_Gil"
+ },
+ "Adrián González": {
+  "image": "https://upload.wikimedia.org/wikipedia/commons/b/b6/Adri%C3%A1n_Gonz%C3%A1lez_Morales.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+  "page": "https://en.wikipedia.org/wiki/Adri%C3%A1n_Gonz%C3%A1lez_(footballer%2C_born_1988)"
+ },
+ "Fayçal Fajr": {
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c6/Spain_vs_Morocco_%2826%29_%28cropped%29.jpg/250px-Spain_vs_Morocco_%2826%29_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "page": "https://en.wikipedia.org/wiki/Fay%C3%A7al_Fajr"
+ },
+ "Garry Rodrigues": {
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a9/Cap-vert_vs_Ethiopi_%2824%29.jpg/250px-Cap-vert_vs_Ethiopi_%2824%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "page": "https://en.wikipedia.org/wiki/Garry_Rodrigues"
+ },
+ "Diego Mariño": {
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bb/Diego_Mari%C3%B1o_%28julio_de_2014%29.jpg/250px-Diego_Mari%C3%B1o_%28julio_de_2014%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "page": "https://en.wikipedia.org/wiki/Diego_Mari%C3%B1o"
+ },
+ "Loukas Vyntra": {
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ea/20130814_AT-GR_Loukas_Vyntra_2630.jpg/250px-20130814_AT-GR_Loukas_Vyntra_2630.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "page": "https://en.wikipedia.org/wiki/Loukas_Vyntra"
+ },
+ "Simão Mate": {
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dd/Sim%C3%A3o_Mate_Junior_-_%E8%B9%B4%E7%90%83%E9%81%B8%E6%89%8B2.jpg/250px-Sim%C3%A3o_Mate_Junior_-_%E8%B9%B4%E7%90%83%E9%81%B8%E6%89%8B2.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "page": "https://en.wikipedia.org/wiki/Sim%C3%A3o_Mate_Junior"
+ },
+ "Papakouli Diop": {
+  "image": "https://upload.wikimedia.org/wikipedia/commons/c/c9/Pape_Diop.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+  "page": "https://en.wikipedia.org/wiki/Papakouli_Diop"
+ },
+ "Rubén García": {
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2d/Rub%C3%A9n_Garc%C3%ADa_Alcorc%C3%B3n-RSG_2017-18.jpg/250px-Rub%C3%A9n_Garc%C3%ADa_Alcorc%C3%B3n-RSG_2017-18.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "page": "https://en.wikipedia.org/wiki/Rub%C3%A9n_Garc%C3%ADa_(footballer%2C_born_1993)"
+ },
+ "Andreas Ivanschitz": {
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/78/FIFA_WC-qualification_2014_-_Austria_vs._Germany_2012-09-11_-_Andreas_Ivanschitz_01.JPG/250px-FIFA_WC-qualification_2014_-_Austria_vs._Germany_2012-09-11_-_Andreas_Ivanschitz_01.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "page": "https://en.wikipedia.org/wiki/Andreas_Ivanschitz"
+ },
+ "José Luis Morales": {
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e9/Jos%C3%A9_Luis_Morales_with_a_fan_%28cropped%29.jpg/250px-Jos%C3%A9_Luis_Morales_with_a_fan_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "page": "https://en.wikipedia.org/wiki/Jos%C3%A9_Luis_Morales_(footballer%2C_born_1987)"
+ },
+ "Vicente Guaita": {
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/64/Vicente_Guaita.jpg/250px-Vicente_Guaita.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "page": "https://en.wikipedia.org/wiki/Vicente_Guaita"
+ },
+ "Emiliano Velázquez": {
+  "image": "https://upload.wikimedia.org/wikipedia/commons/3/3f/Real_Valladolid_-_Rayo_Vallecano_2019-01-05_36_%28cropped%29_2.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+  "page": "https://en.wikipedia.org/wiki/Emiliano_Vel%C3%A1zquez"
+ },
+ "Sergio Escudero": {
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/52/Sergio_Escudero_2020.jpg/250px-Sergio_Escudero_2020.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "page": "https://en.wikipedia.org/wiki/Sergio_Escudero_(footballer%2C_born_1989)"
+ },
+ "Mehdi Lacen": {
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b9/Alg%C3%A9rie_-_Arm%C3%A9nie_-_20140531_-_Mehdi_Lacen.jpg/250px-Alg%C3%A9rie_-_Arm%C3%A9nie_-_20140531_-_Mehdi_Lacen.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "page": "https://en.wikipedia.org/wiki/Medhi_Lacen"
+ },
+ "Juan Rodríguez": {
+  "image": "https://upload.wikimedia.org/wikipedia/commons/d/d3/Juan_Antonio_Rodr%C3%ADguez_Villamuela.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+  "page": "https://en.wikipedia.org/wiki/Juan_Rodr%C3%ADguez_(footballer%2C_born_1982)"
+ },
+ "Pedro León": {
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b0/Pedro_Le%C3%B3n.jpg/250px-Pedro_Le%C3%B3n.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "page": "https://en.wikipedia.org/wiki/Pedro_Le%C3%B3n"
+ },
+ "Sammir": {
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/25/Jorge_Sammir_Cruz_Campos_2008.jpg/250px-Jorge_Sammir_Cruz_Campos_2008.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "page": "https://en.wikipedia.org/wiki/Sammir"
+ },
+ "Álvaro Vázquez": {
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/87/Alvaro_Vazquez_2013_Catalonia.jpg/250px-Alvaro_Vazquez_2013_Catalonia.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "page": "https://en.wikipedia.org/wiki/%C3%81lvaro_V%C3%A1zquez"
+ },
+ "Laure": {
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/79/Laure15.JPG/250px-Laure15.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "page": "https://en.wikipedia.org/wiki/Laure_(footballer)"
+ },
+ "Sidnei": {
+  "image": "https://upload.wikimedia.org/wikipedia/commons/e/e4/Sidnei_DEP-ATM_045_1200.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+  "page": "https://en.wikipedia.org/wiki/Sidnei_(footballer%2C_born_1989)"
+ },
+ "Alberto Lopo": {
+  "image": "https://upload.wikimedia.org/wikipedia/commons/9/9b/Alberto_Lopo_DEP-ATM_045_1200.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+  "page": "https://en.wikipedia.org/wiki/Alberto_Lopo"
+ },
+ "Luisinho": {
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2c/LuisinhoDeportivo.JPG/250px-LuisinhoDeportivo.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "page": "https://en.wikipedia.org/wiki/Luisinho_(footballer%2C_born_1985)"
+ },
+ "Álex Bergantiños": {
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d0/Alex_Berganti%C3%B1os_Real_Club_Deportivo_de_la_Coru%C3%B1a.jpg/250px-Alex_Berganti%C3%B1os_Real_Club_Deportivo_de_la_Coru%C3%B1a.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "page": "https://en.wikipedia.org/wiki/%C3%81lex_Berganti%C3%B1os"
+ },
+ "José Rodríguez": {
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ab/Jose_Rodriguez_Martinez.jpg/250px-Jose_Rodriguez_Martinez.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "page": "https://en.wikipedia.org/wiki/Jos%C3%A9_Rodr%C3%ADguez_(footballer%2C_born_1994)"
+ },
+ "Juan Domínguez": {
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/88/DEP-GET_062_1200_%2815082232713%29.jpg/250px-DEP-GET_062_1200_%2815082232713%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "page": "https://en.wikipedia.org/wiki/Juan_Dom%C3%ADnguez_(footballer%2C_born_1990)"
+ },
+ "Isaac Cuenca": {
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5e/%E8%B9%B4%E7%90%83%E9%81%B8%E6%89%8B1_-_Isaac_Cuenca.jpg/250px-%E8%B9%B4%E7%90%83%E9%81%B8%E6%89%8B1_-_Isaac_Cuenca.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "page": "https://en.wikipedia.org/wiki/Isaac_Cuenca"
+ },
+ "Lucas Pérez": {
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6e/Partido_Galicia_-_Panam%C3%A1_en_Bala%C3%ADdos_20_%28cropped%29.jpg/250px-Partido_Galicia_-_Panam%C3%A1_en_Bala%C3%ADdos_20_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "page": "https://en.wikipedia.org/wiki/Lucas_P%C3%A9rez"
+ },
+ "Oriol Riera": {
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/81/Oriol_Riera_-_2017.jpg/250px-Oriol_Riera_-_2017.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "page": "https://en.wikipedia.org/wiki/Oriol_Riera"
+ },
+ "Oier Olazábal": {
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/20/Oier_%2820742580289%29_%28cropped%29.jpg/250px-Oier_%2820742580289%29_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "page": "https://en.wikipedia.org/wiki/Oier_Olaz%C3%A1bal"
+ },
+ "Allan Nyom": {
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7c/Allan_Nyom_2019.jpg/250px-Allan_Nyom_2019.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "page": "https://en.wikipedia.org/wiki/Allan_Nyom"
+ },
+ "Jeison Murillo": {
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f1/Jeison_Murillo_USA_vs_COL_%2845272402752%29_%28cropped%29.jpg/250px-Jeison_Murillo_USA_vs_COL_%2845272402752%29_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "page": "https://en.wikipedia.org/wiki/Jeison_Murillo"
+ },
+ "Diego Mainz": {
+  "image": "https://upload.wikimedia.org/wikipedia/commons/7/71/DM_%2817765233246%29_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+  "page": "https://en.wikipedia.org/wiki/Diego_Mainz"
+ },
+ "Jean-Sylvain Babin": {
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d3/Babin.JPG/250px-Babin.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "page": "https://en.wikipedia.org/wiki/Jean-Sylvain_Babin"
+ },
+ "Rubén Rochina": {
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a5/Rub%C3%A9n_Rochina_2016.jpg/250px-Rub%C3%A9n_Rochina_2016.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "page": "https://en.wikipedia.org/wiki/Rub%C3%A9n_Rochina"
+ },
+ "Piti": {
+  "image": "https://upload.wikimedia.org/wikipedia/commons/9/9c/Piti10Rayo.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+  "page": "https://en.wikipedia.org/wiki/Piti_(footballer)"
+ },
+ "Javi Márquez": {
+  "image": "https://upload.wikimedia.org/wikipedia/commons/e/e9/Javi_Marquez.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+  "page": "https://en.wikipedia.org/wiki/Javi_M%C3%A1rquez"
+ },
+ "Youssef El-Arabi": {
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f4/Youssef_El-Arabi_2019.jpg/250px-Youssef_El-Arabi_2019.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "page": "https://en.wikipedia.org/wiki/Youssef_El-Arabi"
+ },
+ "Ander Capa": {
+  "image": "https://upload.wikimedia.org/wikipedia/commons/b/b4/CSC_0233_%2835991275625%29_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+  "page": "https://en.wikipedia.org/wiki/Ander_Capa"
+ },
+ "Raúl Navas": {
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3b/FC_Salzburg_gegen_Real_Sociedad_San_Sebastian_%2822._Februar_2018%2C_EL_Sechzehntelfinale%29_43.jpg/250px-FC_Salzburg_gegen_Real_Sociedad_San_Sebastian_%2822._Februar_2018%2C_EL_Sechzehntelfinale%29_43.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "page": "https://en.wikipedia.org/wiki/Ra%C3%BAl_Navas_(footballer%2C_born_1988)"
+ },
+ "Raúl Albentosa": {
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7a/Ra%C3%BAl_Albentosa_in_cska.jpg/250px-Ra%C3%BAl_Albentosa_in_cska.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "page": "https://en.wikipedia.org/wiki/Ra%C3%BAl_Albentosa"
+ },
+ "Abraham Minero": {
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0e/Abraham_Minero.png/250px-Abraham_Minero.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "page": "https://en.wikipedia.org/wiki/Abraham_Minero"
+ },
+ "Dani García": {
+  "image": "https://upload.wikimedia.org/wikipedia/commons/f/f9/CSC_0177_%2835991276365%29_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+  "page": "https://en.wikipedia.org/wiki/Dani_Garc%C3%ADa_(footballer%2C_born_1990)"
+ },
+ "Javi Lara": {
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d1/Javi_Lara_2013.png/250px-Javi_Lara_2013.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "page": "https://en.wikipedia.org/wiki/Javi_Lara"
+ },
+ "Jota Peleteiro": {
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/51/Jos%C3%A9_Ignacio_Peleteiro_Ramallo.jpg/250px-Jos%C3%A9_Ignacio_Peleteiro_Ramallo.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "page": "https://en.wikipedia.org/wiki/Jota_(footballer%2C_born_1991)"
+ },
+ "Saúl Berjón": {
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a8/Berjon.jpg/250px-Berjon.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "page": "https://en.wikipedia.org/wiki/Sa%C3%BAl_Berj%C3%B3n"
+ },
+ "Manu del Moral": {
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/58/Manu_del_Moral.jpg/250px-Manu_del_Moral.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "page": "https://en.wikipedia.org/wiki/Manu_del_Moral"
+ },
+ "Federico Piovaccari": {
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/40/Federico_Piovaccari.jpg/250px-Federico_Piovaccari.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "page": "https://en.wikipedia.org/wiki/Federico_Piovaccari"
+ },
+ "Rubén Martínez": {
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/29/Z-A17_%282%29.jpg/250px-Z-A17_%282%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "page": "https://en.wikipedia.org/wiki/Rub%C3%A9n_Mart%C3%ADnez_(footballer%2C_born_1984)"
+ },
+ "Ángel Trujillo": {
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/60/Diego_Costa_y_%C3%81ngel_Trujillo_-_01.jpg/250px-Diego_Costa_y_%C3%81ngel_Trujillo_-_01.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "page": "https://en.wikipedia.org/wiki/%C3%81ngel_Trujillo"
+ },
+ "Sebastián Dubarbier": {
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/64/FC_Lorient_2010-211_-_Sebasti%C3%A1n_Dubarbier.jpg/250px-FC_Lorient_2010-211_-_Sebasti%C3%A1n_Dubarbier.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "page": "https://en.wikipedia.org/wiki/Sebasti%C3%A1n_Dubarbier"
+ },
+ "Verza": {
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cd/Verza.jpg/250px-Verza.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "page": "https://en.wikipedia.org/wiki/Verza_(footballer)"
+ },
+ "Thomas Partey": {
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b7/Thomas_Partey_5_England_v_Ghana_at_2026_Fifa_World_Cup_by_YantsImages_02_%28cropped%29.jpg/250px-Thomas_Partey_5_England_v_Ghana_at_2026_Fifa_World_Cup_by_YantsImages_02_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "page": "https://en.wikipedia.org/wiki/Thomas_Partey"
+ },
+ "Édgar Méndez": {
+  "image": "https://upload.wikimedia.org/wikipedia/commons/3/30/%C3%89dgar_M%C3%A9ndez_vs_Elche_-_2014.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+  "page": "https://en.wikipedia.org/wiki/%C3%89dgar_M%C3%A9ndez"
+ },
+ "Thievy Bifouma": {
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f0/Thievy_Bifouma_Persepolis_FC.jpg/250px-Thievy_Bifouma_Persepolis_FC.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "page": "https://en.wikipedia.org/wiki/Thievy_Bifouma"
+ },
+ "Tomer Hemed": {
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/39/Hemed.JPG/250px-Hemed.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "page": "https://en.wikipedia.org/wiki/Tomer_Hemed"
+ },
+ "Aleksandar Pantić": {
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e0/%D0%9C%D0%B0%D1%82%D1%87_%C2%AB%D0%97%D0%B0%D1%80%D1%8F%C2%BB_-_%C2%AB%D0%94%D0%B8%D0%BD%D0%B0%D0%BC%D0%BE%C2%BB_1-2._25_%D1%84%D0%B5%D0%B2%D1%80%D0%B0%D0%BB%D1%8F_2017_%D0%B3%D0%BE%D0%B4%D0%B0_%E2%80%94_745475.jpg/250px-%D0%9C%D0%B0%D1%82%D1%87_%C2%AB%D0%97%D0%B0%D1%80%D1%8F%C2%BB_-_%C2%AB%D0%94%D0%B8%D0%BD%D0%B0%D0%BC%D0%BE%C2%BB_1-2._25_%D1%84%D0%B5%D0%B2%D1%80%D0%B0%D0%BB%D1%8F_2017_%D0%B3%D0%BE%D0%B4%D0%B0_%E2%80%94_745475.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "page": "https://en.wikipedia.org/wiki/Aleksandar_Panti%C4%87_(footballer%2C_born_1992)"
+ },
+ "José Ángel Crespo": {
+  "image": "https://upload.wikimedia.org/wikipedia/commons/a/a6/Crespo2018.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+  "page": "https://en.wikipedia.org/wiki/Jos%C3%A9_%C3%81ngel_Crespo"
+ },
+ "Bebé": {
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/57/Tiago_Manuel_Dias_Correia.JPG/250px-Tiago_Manuel_Dias_Correia.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "page": "https://en.wikipedia.org/wiki/Beb%C3%A9"
+ },
+ "Federico Cartabia": {
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/29/Audi_quattro-Cup_%2811-07-2015%29_10.JPG/250px-Audi_quattro-Cup_%2811-07-2015%29_10.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "page": "https://en.wikipedia.org/wiki/Federico_Cartabia"
+ },
+ "Nabil Ghilas": {
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/05/Alg%C3%A9rie_-_Arm%C3%A9nie_-_20140531_-_Nabil_Ghilas.jpg/250px-Alg%C3%A9rie_-_Arm%C3%A9nie_-_20140531_-_Nabil_Ghilas.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "page": "https://en.wikipedia.org/wiki/Nabil_Ghilas"
+ },
+ "Florin Andone": {
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/21/Florin_Andone.JPG/250px-Florin_Andone.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "page": "https://en.wikipedia.org/wiki/Florin_Andone"
+ }
+}

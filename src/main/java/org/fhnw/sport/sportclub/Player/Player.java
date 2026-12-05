@@ -20,6 +20,11 @@ public class Player {
     private Integer playerID;
     @Column(name = "Name")
     private String name;
+    // Vorschaubild (Wikimedia Commons) und Quellseite fuer den Lizenzhinweis; null, wenn kein Bild bekannt ist
+    @Column(name = "Image URL", length = 1000)
+    private String imageUrl;
+    @Column(name = "Image Source", length = 500)
+    private String imageSource;
     @ManyToOne
     @JoinColumn(name = "Team")
     @JsonBackReference
@@ -54,6 +59,22 @@ public class Player {
 
     public void setName(String name) {
         this.name = name;
+    }
+
+    public String getImageUrl() {
+        return imageUrl;
+    }
+
+    public void setImageUrl(String imageUrl) {
+        this.imageUrl = imageUrl;
+    }
+
+    public String getImageSource() {
+        return imageSource;
+    }
+
+    public void setImageSource(String imageSource) {
+        this.imageSource = imageSource;
     }
 
     public Team getCurrentTeam() {
