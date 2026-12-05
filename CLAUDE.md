@@ -20,7 +20,7 @@ Nützliche URLs: Web-UI `/` (`static/index.html`), Swagger UI `/swagger-ui.html`
 Ein einzelnes Maven-Modul, Basispaket `org.fhnw.sport.sportclub`. Pakete sind **nach Entity gruppiert** (mit Grossbuchstaben, z. B. `Player/`, `Team/`): je Entity eine Entity-Klasse, ein `JpaRepository`, ein REST-Controller und eine `*NotFoundException`. `PlayerSkill` hat nur Entity, Composite-Key (`PlayerSkillKey`) und Repository, keinen Controller. `Pet/` ist ein Überbleibsel ohne Bezug zum Rest des Domänenmodells.
 
 - **Datenmodell**: Coach 1:n Player, Coach m:n Team, Player n:1 Team, Team 1:1 Stadium, Player m:n Skill über `PlayerSkill` (Attribut: Rating 0–100). Bidirektionale Beziehungen werden per Jackson (`@JsonIdentityInfo`, `@JsonManagedReference`) serialisiert.
-- **Daten**: In-Memory-H2; `config/LoadDatabase` (`CommandLineRunner`) befüllt die DB bei jedem Start (Messi, Ronaldo, Barcelona, Real Madrid, …).
+- **Daten**: In-Memory-H2; `config/LoadDatabase` (`CommandLineRunner`) befüllt die DB bei jedem Start mit allen 20 La-Liga-Teams der Saison 2014/15 aus `config/LaLigaSeeds` (je Team Stadion und Trainer). Barcelona (20 Spieler) und Real Madrid (21) mit einzeln geschätzten Ratings, die übrigen 18 Teams mit Startelf und Ratings aus Position und Stärke (`gk`/`df`/`mf`/`fw`). Torhüter haben keinen Attack-, Feldspieler keinen Keeper-Skill.
 - **Transfer**: `POST /players/{id}/transfer` (`TransferService` im Paket `Player/`) bucht die Ablösesumme zwischen `netWorth` der Teams um. 400 bei fehlender/negativer Summe, 409 bei zu wenig `netWorth` oder Transfer ins eigene Team, 404 bei unbekanntem Spieler/Team.
 - **Stats-Paket** (`Stats/`): `StatsController` (`/stats/players?limit=`, `/stats/teams`, `/stats/skills`, `/stats/summary`) → `StatsService` (Aggregationen, als Records `PlayerRanking`/`TeamStats`/`SkillStats`) und `SummaryService`.
 - **KI-Zusammenfassung**: `SummaryService` ruft die Anthropic Java SDK (`anthropic-java`) mit den Stats als Prompt auf. Der Client wird lazy per `AnthropicOkHttpClient.fromEnv()` gebaut, damit die App ohne Zugangsdaten startet; es wird `ANTHROPIC_API_KEY` in der Umgebung erwartet. Fehler führen im Controller zu HTTP 503 statt zu einem Absturz.
@@ -28,7 +28,7 @@ Ein einzelnes Maven-Modul, Basispaket `org.fhnw.sport.sportclub`. Pakete sind **
 
 ## Tests
 
-Tests, die Daten verändern (z. B. `TransferServiceTest`), laufen mit `@Transactional` (Rollback), damit `StatsServiceTest` die Ausgangsdaten sieht. `StatsServiceTest` ist ein `@SpringBootTest` und prüft konkrete Zahlen aus den `LoadDatabase`-Testdaten (z. B. Messi Total 247). Wer die Testdaten ändert, muss diese Assertions anpassen.
+Tests, die Daten verändern (z. B. `TransferServiceTest`), laufen mit `@Transactional` (Rollback), damit `StatsServiceTest` die Ausgangsdaten sieht. `StatsServiceTest` ist ein `@SpringBootTest` und prüft konkrete Zahlen aus den `LoadDatabase`-Testdaten (z. B. Messi Total 409 an der Spitze vor Ronaldo 403, 20 Teams, 239 Spieler). Wer die Testdaten ändert, muss diese Assertions anpassen.
 
 ## Arbeitsregeln
 

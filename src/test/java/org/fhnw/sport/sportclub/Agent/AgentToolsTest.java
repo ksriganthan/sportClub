@@ -24,7 +24,7 @@ class AgentToolsTest {
     @Test
     void findPlayerSuchtOhneGrossKleinschreibung() {
         String json = tools.execute(AgentTools.FIND_PLAYER, Map.of("name", "messi"));
-        assertThat(json).contains("Messi").contains("247");
+        assertThat(json).contains("Lionel Messi").contains("409").doesNotContain("Ronaldo");
     }
 
     @Test

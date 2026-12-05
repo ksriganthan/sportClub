@@ -35,7 +35,7 @@ public class SummaryService {
     }
 
     public String summarize() {
-        String data = "Spieler: " + statsService.playerRanking(null)
+        String data = "Spieler: " + statsService.playerRanking(10)
                 + "\nTeams: " + statsService.teamStats()
                 + "\nSkills: " + statsService.skillStats();
 
