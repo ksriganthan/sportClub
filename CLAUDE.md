@@ -24,6 +24,7 @@ Ein einzelnes Maven-Modul, Basispaket `org.fhnw.sport.sportclub`. Pakete sind **
 - **Transfer**: `POST /players/{id}/transfer` (`TransferService` im Paket `Player/`) bucht die Ablösesumme zwischen `netWorth` der Teams um. 400 bei fehlender/negativer Summe, 409 bei zu wenig `netWorth` oder Transfer ins eigene Team, 404 bei unbekanntem Spieler/Team.
 - **Stats-Paket** (`Stats/`): `StatsController` (`/stats/players?limit=`, `/stats/teams`, `/stats/skills`, `/stats/summary`) → `StatsService` (Aggregationen, als Records `PlayerRanking`/`TeamStats`/`SkillStats`) und `SummaryService`.
 - **KI-Zusammenfassung**: `SummaryService` ruft die Anthropic Java SDK (`anthropic-java`) mit den Stats als Prompt auf. Der Client wird lazy per `AnthropicOkHttpClient.fromEnv()` gebaut, damit die App ohne Zugangsdaten startet; es wird `ANTHROPIC_API_KEY` in der Umgebung erwartet. Fehler führen im Controller zu HTTP 503 statt zu einem Absturz.
+- **Agent mit Tool-Calling** (`Agent/`): `POST /agent/ask` mit `{"question": "..."}` → `AgentService` führt eine manuelle Tool-Use-Schleife über die Messages API aus (höchstens `sportclub.agent.max-turns` Runden). `AgentTools` stellt nur lesende Tools bereit (`get_player_ranking`, `get_team_stats`, `get_skill_stats`, `find_player`). Modell: `claude-haiku-5-5` (konfigurierbar). 400 bei leerer oder zu langer Frage (> 500 Zeichen), 503 bei API-Fehlern.
 
 ## Tests
 
